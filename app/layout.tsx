@@ -9,7 +9,7 @@ const display = Space_Grotesk({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-space-grotesk",
-  weight: ["500", "600", "700"],
+  weight: "variable",
 });
 
 /* Body face — highly readable, used for everything else. */
@@ -19,43 +19,24 @@ const body = Inter({
   variable: "--font-inter",
 });
 
-const siteName = "SystemAura Solutions";
-const tagline =
-  "Custom systems, automations, apps, and websites that save you time, cut down manual work, and help you make more money.";
-
+import { live, origin } from "@/lib/seo";
+import { Metrics } from "@/components/Metrics";
 export const metadata: Metadata = {
-  metadataBase: new URL("https://systemaura.com"),
-  title: {
-    default: `${siteName} — Systems That Drive Growth`,
-    template: `%s | ${siteName}`,
+  metadataBase: new URL(origin),
+  robots: { index: live, follow: live },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : {},
   },
-  description: tagline,
-  keywords: [
-    "business systems",
-    "automation",
-    "operations",
-    "custom software",
-    "Melbourne",
-    "glass manufacturing",
-    "cabinet making",
-    "construction",
-    "trades",
-  ],
-  openGraph: {
-    title: `${siteName} — Systems That Drive Growth`,
-    description: tagline,
-    siteName,
-    type: "website",
-    locale: "en_AU",
-  },
-  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en-AU" className={`${display.variable} ${body.variable}`}>
       <body className="bg-canvas text-navy antialiased">
         {/* Accessibility: lets keyboard users jump past the nav */}
         <a
@@ -64,9 +45,13 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        {live && <Metrics />}
       </body>
     </html>
   );

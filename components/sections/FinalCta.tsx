@@ -21,7 +21,7 @@ export function FinalCta() {
         </h2>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-soft">
           Book a complimentary Operational Efficiency Audit and get practical,
-          tailored recommendations for your business — no obligation.
+          tailored recommendations for your business with no obligation.
         </p>
         <div className="mt-9">
           <Button href="/contact" size="lg" withArrow>

@@ -77,7 +77,7 @@ export function Button(props: ButtonProps) {
   if ("href" in rest && rest.href) {
     const { href, ...anchorRest } = rest as LinkProps;
     return (
-      <Link href={href} className={classes} {...anchorRest}>
+      <Link prefetch={false} href={href} className={classes} {...anchorRest}>
         {content}
       </Link>
     );

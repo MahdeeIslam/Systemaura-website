@@ -6,13 +6,6 @@ import { Icon } from "@/components/ui/Icon";
 import { INDUSTRY_OPTIONS, COMPANY } from "@/lib/content";
 import { cn } from "@/lib/cn";
 
-/* ============================================================================
-   ContactForm — the booking form. Validates on the client and shows a calm
-   success state. No backend in v1.
-   TODO: connect to Calendly / CRM / email — replace the body of `submit()`
-   below (the place that currently just logs and shows the success state).
-   ============================================================================ */
-
 interface FormState {
   name: string;
   business: string;
@@ -39,7 +32,8 @@ const inputClass =
 function validate(values: FormState): Errors {
   const errors: Errors = {};
   if (!values.name.trim()) errors.name = "Please tell us your name.";
-  if (!values.business.trim()) errors.business = "Please add your business name.";
+  if (!values.business.trim())
+    errors.business = "Please add your business name.";
   if (!values.email.trim()) {
     errors.email = "We need an email to send your audit details.";
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
@@ -64,11 +58,18 @@ export function ContactForm() {
     ) => {
       setValues((v) => ({ ...v, [field]: e.target.value }));
       // Clear a field's error as soon as the user starts fixing it.
-      setErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev));
+      setErrors((prev) =>
+        prev[field] ? { ...prev, [field]: undefined } : prev,
+      );
     };
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (
+      status === "submitting" ||
+      new FormData(e.currentTarget as HTMLFormElement).get("botcheck")
+    )
+      return;
     const nextErrors = validate(values);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
@@ -83,16 +84,12 @@ export function ContactForm() {
     // Booking requests are emailed via Web3Forms (free, no backend needed).
     // SETUP: create a free access key at https://web3forms.com using the
     // business email, then set it as the env var NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
-    // (locally in .env.local, and in your host's project settings). Every request
+    // (locally in .env.local and in your host's project settings). Every request
     // then lands in that inbox. Prefer Calendly / a CRM instead? Swap the fetch.
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
 
     if (!accessKey) {
-      // No email service configured yet — log and confirm so the form still
-      // works in development and preview.
-      console.log("Audit request (email delivery not configured yet):", values);
-      setStatus("idle");
-      setSubmitted(true);
+      setStatus("error");
       return;
     }
 
@@ -109,16 +106,17 @@ export function ContactForm() {
           from_name: `${COMPANY.name} website`,
           replyto: values.email,
           name: values.name,
-          business: values.business || "—",
+          business: values.business || "Not supplied",
           email: values.email,
-          phone: values.phone || "—",
-          industry: values.industry || "—",
-          message: values.message || "—",
+          phone: values.phone || "Not supplied",
+          industry: values.industry || "Not supplied",
+          message: values.message || "Not supplied",
           botcheck: "", // honeypot
         }),
       });
       const data = (await res.json()) as { success?: boolean };
-      if (data.success) {
+      if (res.ok && data.success) {
+        window.dispatchEvent(new Event("audit-confirmed"));
         setStatus("idle");
         setSubmitted(true);
       } else {
@@ -139,11 +137,13 @@ export function ContactForm() {
           <Icon name="check" size={28} />
         </span>
         <h3 className="mt-5 font-display text-2xl font-semibold">
-          Thanks, {values.name.split(" ")[0] || "there"} — request received.
+          Thanks, {values.name.split(" ")[0] || "there"}. We received your
+          request.
         </h3>
         <p className="mt-3 max-w-md text-slate-soft">
-          We&rsquo;ll be in touch within one business day to book your free
-          Operational Audit at a time that suits you. No pressure, no obligation.
+          We&rsquo;ll be in touch to arrange your free
+          Operational Audit at a time that suits you. No pressure, no
+          obligation.
         </p>
         <button
           type="button"
@@ -160,7 +160,13 @@ export function ContactForm() {
   }
 
   return (
-    <form noValidate onSubmit={submit} className="flex flex-col gap-5">
+    <form
+      method="post"
+      noValidate
+      onSubmit={submit}
+      className="flex flex-col gap-5"
+    >
+      <input hidden name="botcheck" tabIndex={-1} autoComplete="off" />
       <div className="grid gap-5 sm:grid-cols-2">
         <Field
           id="name"
@@ -234,7 +240,7 @@ export function ContactForm() {
           rows={4}
           value={values.message}
           onChange={update("message")}
-          placeholder="Tell us a little about where time and money are leaking — we'll come prepared."
+          placeholder="Tell us a little about where time and money are leaking. We'll come prepared."
           className={cn(inputClass, "resize-y border-line")}
         />
       </div>
@@ -249,14 +255,16 @@ export function ContactForm() {
           {status === "submitting" ? "Sending…" : "Book My Free Audit"}
         </Button>
         <p className="text-xs text-slate-soft">
-          No obligation. We reply within one business day.
+          Web3Forms sends your details to our team so we can reply.{" "}
+          <a href="/privacy" className="underline">
+            Privacy and terms
+          </a>
         </p>
       </div>
 
       {status === "error" && (
         <p role="alert" className="text-sm text-red-600">
-          Sorry — something went wrong sending your request. Please email us
-          directly at{" "}
+          Something went wrong sending your request. Please email us directly at{" "}
           <a href={`mailto:${COMPANY.email}`} className="font-medium underline">
             {COMPANY.email}
           </a>

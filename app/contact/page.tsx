@@ -1,26 +1,28 @@
-import type { Metadata } from "next";
+import { Schema, seo } from "@/lib/seo";
+
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/Icon";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { COMPANY } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "Book a Free Operational Audit",
-  description:
-    "Book a free, no-obligation Operational Audit. We'll map where your business is losing time and money and give you practical, tailored recommendations.",
-};
-
 const EXPECT = [
   "A relaxed conversation about how your business runs day to day",
-  "We pinpoint your biggest time and money leaks",
+  "We identify where staff repeat work or wait for information",
   "You walk away with practical, tailored recommendations",
-  "No pressure, no obligation, and absolutely no jargon",
+  "No pressure, no obligation and absolutely no jargon",
 ];
 
+const info = [
+  "/contact",
+  "Book a free operational audit",
+  "Contact Systemaura Solutions in Melbourne to discuss manual work, software and automation. Request a free operational audit by phone or online.",
+] as const;
+export const metadata = seo(...info);
 export default function ContactPage() {
   return (
     <>
+      <Schema path={info[0]} title={info[1]} description={info[2]} />
       <PageHero
         eyebrow="Book Your Free Audit"
         title={
@@ -29,7 +31,7 @@ export default function ContactPage() {
             <span className="text-electric">losing time and money</span>
           </>
         }
-        intro="Tell us a little about your business and we'll be in touch within one business day to book your free Operational Audit."
+        intro="Tell us a little about your business and we'll be in touch to arrange your free Operational Audit."
       />
 
       <Section tone="ink">
@@ -82,7 +84,8 @@ export default function ContactPage() {
                 </li>
                 <li className="flex items-center gap-2.5 text-slate-soft">
                   <Icon name="building" size={16} className="text-copper" />
-                  Based in {COMPANY.location}, working with businesses Australia-wide
+                  Based in {COMPANY.location}, working with businesses
+                  across Australia
                 </li>
               </ul>
             </div>

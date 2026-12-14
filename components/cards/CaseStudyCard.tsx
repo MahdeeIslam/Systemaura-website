@@ -68,9 +68,9 @@ export function CaseStudyCard({
         <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-electric/10 text-electric ring-1 ring-inset ring-electric/25">
           <Icon name="building" size={20} />
         </span>
-        <h3 className="font-display text-lg font-semibold sm:text-xl">
+        <h2 className="font-display text-lg font-semibold sm:text-xl">
           {study.industry}
-        </h3>
+        </h2>
       </div>
 
       <div className="mt-6 grid gap-4 md:grid-cols-3">

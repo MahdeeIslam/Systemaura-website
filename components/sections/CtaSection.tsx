@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
    (the guide reserves dark sections for moments like this). */
 export function CtaSection({
   heading = "Ready to see where your time and money are going?",
-  sub = "Book a free Operational Audit. We'll show you exactly where your business is losing time and money, and give you practical, tailored recommendations — no obligation.",
+  sub = "Book a free Operational Audit. We’ll look at a recent job together and suggest one way to cut unnecessary admin.",
   buttonLabel = "Book Free Operational Audit",
   href = "/contact",
 }: {

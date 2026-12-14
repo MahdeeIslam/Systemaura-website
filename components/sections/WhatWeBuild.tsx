@@ -33,10 +33,19 @@ export function WhatWeBuild() {
                 {s.outcome}
               </p>
               <Link
-                href="/services"
+                prefetch={false}
+                href={
+                  [
+                    "/services/custom-software-development",
+                    "/services/business-automation",
+                    "/solutions/business-operations",
+                    "/services/website-development",
+                    "/services/software-integration",
+                  ][i]
+                }
                 className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue transition-colors hover:text-blue-strong"
               >
-                Learn more
+                Explore {s.title}
                 <Icon
                   name="arrow-right"
                   size={16}
@@ -61,7 +70,7 @@ export function WhatWeBuild() {
               </h3>
               <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-slate">
                 Book a free Operational Audit and we&rsquo;ll show you exactly
-                what&rsquo;s slowing your business down — and how to fix it.
+                what&rsquo;s slowing your business down and how to fix it.
               </p>
             </div>
           </div>

@@ -10,8 +10,8 @@ const STEPS = [
   "We learn how your business works",
   "We find the manual tasks costing you time and money",
   "We build a system that fits the way you work",
-  "We automate the busy work",
-  "You get more time, happier customers and better profits",
+  "We automate the handovers your team repeats",
+  "We check the time saved and what still needs attention",
 ];
 
 export function WhatWeDo() {
@@ -20,7 +20,7 @@ export function WhatWeDo() {
       <SectionHeading
         align="left"
         eyebrow="What We Do (In Simple Terms)"
-        title="We help you run your business smoother, every day."
+        title="We help you keep work moving every day."
         intro="We learn how your business works, find the tasks costing you time and money, then build a custom system that brings everything together and automates the work."
       />
 
@@ -41,7 +41,7 @@ export function WhatWeDo() {
         </Reveal>
 
         {/* Demo jobs table */}
-        <Reveal delay={90}>
+        <Reveal className="min-w-0" delay={90}>
           <JobsTableDemo />
         </Reveal>
       </div>

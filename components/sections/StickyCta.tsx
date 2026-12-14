@@ -35,7 +35,7 @@ export function StickyCta() {
         "fixed inset-x-0 bottom-0 z-40 transition-transform duration-300 ease-out motion-reduce:transition-none",
         show ? "translate-y-0" : "translate-y-full",
       )}
-      aria-hidden={!show}
+      inert={!show}
     >
       <div className="container-x pb-3">
         <div className="flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-navy to-[#15233f] px-4 py-3 shadow-lift ring-1 ring-white/10 sm:px-5">
@@ -49,8 +49,9 @@ export function StickyCta() {
           </div>
           <div className="flex items-center gap-1.5">
             <Link
+              prefetch={false}
               href="/contact"
-              className="group/btn inline-flex items-center gap-2 rounded-xl bg-copper px-4 py-2.5 text-sm font-semibold text-white transition-all duration-150 ease-out hover:-translate-y-0.5 hover:bg-copper-light active:scale-[0.98]"
+              className="group/btn inline-flex items-center gap-2 rounded-xl bg-[#874b18] px-4 py-2.5 text-sm font-semibold text-white transition-all duration-150 ease-out hover:-translate-y-0.5 hover:bg-navy active:scale-[0.98]"
             >
               Book Free Audit
               <Icon

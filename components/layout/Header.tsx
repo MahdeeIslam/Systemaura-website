@@ -48,11 +48,7 @@ export function Header() {
           scrolled ? "h-16" : "h-20",
         )}
       >
-        <Link
-          href="/"
-          aria-label={`${COMPANY.name} — home`}
-          className="rounded-lg"
-        >
+        <Link href="/" className="rounded-lg">
           <Logo markSize={scrolled ? 34 : 38} />
         </Link>
 
@@ -63,6 +59,7 @@ export function Header() {
             return (
               <Link
                 key={item.href}
+                prefetch={false}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
@@ -109,10 +106,14 @@ export function Header() {
         hidden={!menuOpen}
         className="border-t border-hair bg-canvas lg:hidden"
       >
-        <nav aria-label="Mobile" className="container-x flex flex-col gap-1 py-4">
+        <nav
+          aria-label="Mobile"
+          className="container-x flex flex-col gap-1 py-4"
+        >
           {NAV.map((item) => (
             <Link
               key={item.href}
+              prefetch={false}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(

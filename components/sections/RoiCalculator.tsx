@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
    Homepage section 8 — ROI Calculator.
    Self-contained client component. Estimates the annual cost of manual work:
         staff × hoursPerWeek × hourlyCost × 48 weeks
-   The headline figure animates (counts up) whenever an input changes, and the
+   The headline figure animates (counts up) whenever an input changes and the
    whole thing degrades gracefully for keyboard + reduced-motion users.
    ============================================================================ */
 
@@ -170,7 +170,7 @@ export function RoiCalculator() {
               {money.format(animated)}
             </p>
             <p className="mt-5 text-lg font-medium leading-relaxed text-navy">
-              That&rsquo;s what inefficiency is costing you every year.
+              Only part of this time may be recoverable.
             </p>
             <div className="mt-auto pt-8">
               <Button href="/contact" size="lg" withArrow className="w-full sm:w-auto">
@@ -182,8 +182,8 @@ export function RoiCalculator() {
       </div>
 
       <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-slate">
-        An estimate based on {WEEKS_PER_YEAR} working weeks a year — a starting
-        point, not a quote. Your free audit pinpoints the real numbers.
+        An estimate based on {WEEKS_PER_YEAR} working weeks a year. It is a starting
+        point, not a quote. Use your own rates to compare different tasks.
       </p>
     </Section>
   );

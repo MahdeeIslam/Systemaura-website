@@ -48,7 +48,7 @@ export function Reveal({
 
   return (
     <div
-      ref={ref}
+      ref={ref} data-reveal=""
       className={cn(
         "transition-all duration-700 ease-out motion-reduce:transition-none",
         shown ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0",

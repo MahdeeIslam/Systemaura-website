@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { Schema, seo } from "@/lib/seo";
+
 import Link from "next/link";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -7,24 +8,25 @@ import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { INDUSTRY_PAGES } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "Industries",
-  description:
-    "We specialise in operations-heavy trades: glass manufacturing, cabinet making, construction, shopfitting and field-service businesses across Melbourne.",
-};
-
+const info = [
+  "/industries",
+  "Software for trades, manufacturing and services",
+  "See how job tracking, quoting and scheduling can work in a workshop, on a building site or across a service team.",
+] as const;
+export const metadata = seo(...info);
 export default function IndustriesPage() {
   return (
     <>
+      <Schema path={info[0]} title={info[1]} description={info[2]} />
       <PageHero
         eyebrow="Industries We Serve"
         title={
           <>
             Built for the businesses that{" "}
-            <span className="text-electric">build, make and fit</span>
+            <span className="text-electric">build, make and serve</span>
           </>
         }
-        intro="People trust specialists — so we focus on the industries we know best. We also work with shopfitters and fit-out teams, whose challenges sit close to the trades below."
+        intro="Explore how we can connect quoting, stock, bookings and customer updates for teams in Melbourne and across Australia. Shopfitters can start with the construction and trades examples."
       />
 
       <Section tone="ink">

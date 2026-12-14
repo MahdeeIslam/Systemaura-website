@@ -1,6 +1,8 @@
-# SystemAura Solutions — Marketing Website
+# Systemaura Solutions — Marketing Website
 
-A production-ready marketing site for **SystemAura Solutions**, a B2B company that
+See the [final audit](docs/final-audit.md) and [deployment runbook](docs/predeployment.md) before release.
+
+A production-ready marketing site for **Systemaura Solutions**, a B2B company that
 builds custom systems, automations, web applications and websites for
 operations-heavy businesses (glass manufacturing, cabinet making, construction,
 shopfitting, trades).
@@ -11,9 +13,9 @@ Audit_.
 
 Core message: **Better operations, less manual work, more profits.**
 
-**Design:** a light, slightly-warm UI — SystemAura blue for interaction, copper
+**Design:** a light, slightly-warm UI — Systemaura blue for interaction, copper
 as a premium accent, deep navy text on a warm off-white canvas, per the Website
-Redesign & Interaction Guide. The homepage leads with a clearly-labelled **demo
+Redesign & Interaction Guide. The homepage leads with a clearly labelled **example
 dashboard** and a **Manual work → Automation → One connected system** explainer.
 
 ---
@@ -78,13 +80,12 @@ components/
   forms/                ContactForm (validation + success state)
 
 lib/
-  content.ts            ALL site copy + data (edit here, not in components)
+  content.ts            Company details, industries and existing services
+  guides.ts             Service details, solutions and resources
   cn.ts                 Tiny className joiner
 ```
 
-> **Copy lives in `lib/content.ts`.** Headlines, services, industries, case
-> studies, testimonials and the trust bar are all data-driven from this one
-> file, so you can update wording without touching layout code.
+> See the [release guide](docs/release.md) for publishing, indexing, consent, verification and rollback. See the [search plan](docs/search-plan.md) for target pages, research and reporting.
 
 ---
 
@@ -127,7 +128,7 @@ Everything below works as a polished placeholder today. Search the codebase for
 
 | What                       | Where                                                        | Note                                                                 |
 | -------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------- |
-| **Booking form → email**   | `components/forms/ContactForm.tsx` (`submit()`)              | Booking requests are emailed via [Web3Forms](https://web3forms.com) (free, no backend). **Setup:** create an access key with the business email, set it as `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` (see below). Until it's set, the form still validates + confirms but only logs the request. |
+| **Booking form → email**   | `components/forms/ContactForm.tsx` (`submit()`)              | Booking requests are emailed via [Web3Forms](https://web3forms.com) (free, no backend). **Setup:** create an access key with the business email, set it as `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` (see below). Missing configuration displays a direct email fallback. |
 | **Client logos + testimonials** | `app/page.tsx`, `lib/content.ts`, `components/sections/TrustBar.tsx` + `Testimonials.tsx` | Both sections are currently left off the homepage until real clients exist. Re-add `<TrustBar />` / `<Testimonials />` to `app/page.tsx` and fill the data in `content.ts`. |
 | **Case-study numbers**     | `lib/content.ts` → `CASE_STUDIES`                           | Illustrative examples until verified client figures are added.       |
 | **"Why" boardroom image**  | `components/sections/WhySystemAura.tsx`                      | A branded placeholder panel; swap for a real photo via `next/image`. |

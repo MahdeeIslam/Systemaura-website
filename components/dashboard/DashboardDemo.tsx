@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 
 /* ============================================================================
    DashboardDemo — an illustrative product mock shown in the hero.
-   Every number here is EXAMPLE data and the panel is clearly labelled "Demo"
+   Every number here is EXAMPLE data and the panel is clearly labelled "Example data"
    so it is never read as a real client result. One calm live touch only:
    the active "Production" stage gently pulses. Pure CSS, so reduced-motion
    users get a clean static panel.
@@ -44,33 +44,43 @@ const ACTIVITY: {
   tone: "blue" | "copper" | "green" | "slate";
 }[] = [
   { icon: "check", label: "Invoice #1048 paid", meta: "$4,650", tone: "green" },
-  { icon: "mail", label: "Customer update sent", meta: "Automated", tone: "blue" },
-  { icon: "calendar", label: "Installation scheduled", meta: "Fri, 8:30 AM", tone: "copper" },
-  { icon: "check", label: "Quote #1037 approved", meta: "$7,850", tone: "green" },
+  {
+    icon: "mail",
+    label: "Customer update sent",
+    meta: "Automated",
+    tone: "blue",
+  },
+  {
+    icon: "calendar",
+    label: "Installation scheduled",
+    meta: "Fri, 8:30 AM",
+    tone: "copper",
+  },
+  {
+    icon: "check",
+    label: "Quote #1037 approved",
+    meta: "$7,850",
+    tone: "green",
+  },
 ];
 
 const metaTone: Record<string, string> = {
   blue: "text-blue",
   copper: "text-copper",
-  green: "text-emerald-600",
+  green: "text-emerald-800",
   slate: "text-slate",
 };
 
 export function DashboardDemo() {
   return (
     <div className="relative overflow-hidden rounded-2xl border border-hair-cool bg-surface shadow-lift">
-      {/* Clear demo label */}
-      <span className="absolute right-3 top-3 z-10 rounded-full bg-navy/90 px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-white">
-        Demo
-      </span>
-
       <div className="flex">
         {/* Sidebar */}
         <aside className="hidden w-44 shrink-0 flex-col border-r border-hair-cool bg-canvas/60 p-3 md:flex">
           <div className="flex items-center gap-2 px-2 py-1.5">
             <LogoMark size={22} idSuffix="-dash" />
             <span className="font-display text-sm font-bold text-navy">
-              SystemAura
+              Systemaura
             </span>
           </div>
           <nav className="mt-4 flex flex-col gap-0.5">
@@ -79,9 +89,7 @@ export function DashboardDemo() {
                 key={item.label}
                 className={cn(
                   "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.8rem] font-medium",
-                  item.active
-                    ? "bg-blue/10 text-blue"
-                    : "text-slate",
+                  item.active ? "bg-blue/10 text-blue-strong" : "text-slate",
                 )}
               >
                 <Icon name={item.icon} size={16} />
@@ -94,6 +102,9 @@ export function DashboardDemo() {
         {/* Main */}
         <div className="min-w-0 flex-1 p-4 sm:p-5">
           {/* Header row */}
+          <span className="float-right ml-2 mb-2 rounded-full bg-navy px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-wider text-white">
+            Example data
+          </span>
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
@@ -101,18 +112,14 @@ export function DashboardDemo() {
                   <span className="absolute inline-flex h-full w-full animate-pulse-node rounded-full bg-emerald-500" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                 </span>
-                <h3 className="font-display text-base font-bold text-navy sm:text-lg">
+                <h2 className="font-display text-base font-bold text-navy sm:text-lg">
                   Good morning, David
-                </h3>
+                </h2>
               </div>
               <p className="mt-0.5 text-xs text-slate">
                 Here&rsquo;s what&rsquo;s happening in your business today.
               </p>
             </div>
-            <span className="hidden shrink-0 items-center gap-1 rounded-lg border border-hair-cool px-2.5 py-1.5 text-xs font-medium text-slate sm:flex">
-              This Month
-              <Icon name="arrow-right" size={12} className="rotate-90" />
-            </span>
           </div>
 
           {/* Stat cards */}
@@ -127,7 +134,7 @@ export function DashboardDemo() {
                     {s.value}
                   </span>
                   {s.delta && (
-                    <span className="text-[0.7rem] font-semibold text-emerald-600">
+                    <span className="text-[0.7rem] font-semibold text-emerald-800">
                       ↑ {s.delta}
                     </span>
                   )}
@@ -208,7 +215,7 @@ export function DashboardDemo() {
                 <p className="text-[0.7rem] font-semibold uppercase tracking-wider text-slate">
                   Revenue Overview
                 </p>
-                <span className="text-[0.7rem] font-semibold text-emerald-600">
+                <span className="text-[0.7rem] font-semibold text-emerald-800">
                   ↑ 12%
                 </span>
               </div>

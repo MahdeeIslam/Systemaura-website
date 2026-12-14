@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 
 /* Illustrative "Jobs" table shown in the What-We-Do section. Example data only,
-   labelled Demo so it is never read as a real client record. */
+   labelled Example data so it is never read as a real client record. */
 
 const TABS = ["All Jobs", "In Progress", "On Hold", "Completed"];
 
@@ -14,7 +14,7 @@ const ROWS = [
 ];
 
 const stageStyle: Record<string, string> = {
-  Production: "bg-blue/10 text-blue",
+  Production: "bg-blue/10 text-blue-strong",
   Install: "bg-copper/10 text-copper",
   Quote: "bg-mist text-slate",
 };
@@ -23,7 +23,7 @@ export function JobsTableDemo() {
   return (
     <div className="relative overflow-hidden rounded-2xl border border-hair-cool bg-surface shadow-soft">
       <span className="absolute right-3 top-3 z-10 rounded-full bg-navy/90 px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-white">
-        Demo
+        Example data
       </span>
       <div className="p-4 sm:p-5">
         <h3 className="font-display text-base font-bold text-navy">Jobs</h3>
@@ -41,7 +41,7 @@ export function JobsTableDemo() {
           ))}
         </div>
 
-        <div className="mt-3 overflow-x-auto">
+        <div role="region" aria-label="Example jobs" tabIndex={0} className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[26rem] text-left text-sm">
             <thead>
               <tr className="text-xs font-medium uppercase tracking-wide text-slate">

@@ -1,10 +1,10 @@
 import { cn } from "@/lib/cn";
 
 /* ============================================================================
-   Logo — the SystemAura mark for the light UI.
+   Logo — the Systemaura mark for the light UI.
    - LogoMark: the two-tone interlocking "S" (blue + copper) with node accents.
      Badge-less so it sits cleanly on the light canvas at any size.
-   - Logo: the mark plus the SystemAura wordmark and SOLUTIONS tagline.
+   - Logo: the mark plus the Systemaura wordmark and SOLUTIONS tagline.
      tone="dark" switches the wordmark to white for use on navy sections.
    ============================================================================ */
 
@@ -29,7 +29,7 @@ export function LogoMark({
       focusable="false"
     >
       <defs>
-        {/* Hard diagonal split: SystemAura blue (top-left) → copper (bottom-right) */}
+        {/* Hard diagonal split: Systemaura blue (top-left) → copper (bottom-right) */}
         <linearGradient
           id={gradId}
           x1="8"
@@ -81,7 +81,7 @@ export function Logo({
               tone === "dark" ? "text-white" : "text-navy",
             )}
           >
-            SystemAura
+            Systemaura
           </span>
           <span
             className={cn(

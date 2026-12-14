@@ -211,3 +211,8 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Use a deeper copper for small labels on light surfaces. */
+:where(span, p, div).text-copper:not(.text-4xl, h1 span, h2 span, svg) {
+  color: #874b18;
+}
