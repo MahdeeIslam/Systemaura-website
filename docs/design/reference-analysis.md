@@ -1,0 +1,5 @@
+# Reference study
+
+Reviewed https://www.ezaangocarepartners.com.au/ at 390, 768, 1024, 1440 and 1920 pixels, plus /about and /aged-care-software. Full captures and section crops stay outside the product. The slim white contact rail, branded navigation, left copy and large software visual form one commercial introduction. Montserrat measured 48/57.6 at desktop, 34/40.8 on mobile and 36/46 for section titles. The image moves above the text at narrow widths. About uses a laptop alongside the title. The product pages make task descriptions prominent. Alternating white spreads, direct calls, a category switcher, contrasting band and full enquiry form keep the long page navigable.
+
+Translate the palette to cobalt and navy. Keep the actions first on phones, avoid clipped typewriter text and replace counters with service facts. Use our own job records and original charts. Do not reuse healthcare assets or claims. Applied impeccable.style principles of intentional typography, quieter surfaces and contrasting density. No external skill installed.
