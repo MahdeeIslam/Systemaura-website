@@ -1,24 +1,12 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-/* Display face — confident, geometric, used for every headline. */
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-space-grotesk",
-  weight: "variable",
-});
-
-/* Body face — highly readable, used for everything else. */
-const body = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-});
-
+import {menus} from "@/lib/navigation";
+import "./commercial.css";
+const brand = Montserrat({subsets:["latin"], display:"swap",variable:"--brand-font"});
 import { live, origin } from "@/lib/seo";
 import { Metrics } from "@/components/Metrics";
 export const metadata: Metadata = {
@@ -36,7 +24,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-AU" className={`${display.variable} ${body.variable}`}>
+    <html lang="en-AU" className={brand.variable}>
       <body className="bg-canvas text-navy antialiased">
         {/* Accessibility: lets keyboard users jump past the nav */}
         <a
@@ -48,7 +36,7 @@ export default function RootLayout({
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
-        <Header />
+        <Header menus={menus}/>
         <main id="main">{children}</main>
         <Footer />
         {live && <Metrics />}

@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   SystemAura Solutions — Design Tokens (Light UI)
+   Systemaura Solutions — Design Tokens (Light UI)
    ----------------------------------------------------------------------------
-   Light, slightly-warm interface. Bright SystemAura blue for interaction,
+   Light, slightly-warm interface. Bright Systemaura blue for interaction,
    copper as a premium accent, deep navy text on a warm off-white canvas.
    Legacy token names (ink / paper / line …) are kept as aliases mapped to the
    light values so every existing component re-skins cleanly.
@@ -17,20 +17,20 @@
   --color-copper-light: #d79452; /* warm copper for soft gradients / glow */
 
   /* --- Neutrals (light) --- */
-  --color-canvas: #f7f6f2; /* page background — warmer than pure white */
+  --color-canvas: #ffffff; /* page background — warmer than pure white */
   --color-surface: #ffffff; /* cards, dashboards, panels */
-  --color-mist: #eef2f7; /* blue-grey alternate sections */
+  --color-mist: #eff5ff; /* blue-grey alternate sections */
   --color-navy: #0f172a; /* headings + important text, dark sections */
   --color-slate: #475569; /* body copy + descriptions */
-  --color-hair: #e6e3dc; /* warm hairline borders on canvas */
+  --color-hair: #e1e6ed; /* warm hairline borders on canvas */
   --color-hair-cool: #e2e8f0; /* cool hairline borders on mist/white */
 
   /* --- Legacy aliases (dark-theme names → light values) --- */
-  --color-ink: #f7f6f2;
+  --color-ink: #ffffff;
   --color-ink-card: #ffffff;
-  --color-ink-soft: #eef2f7;
+  --color-ink-soft: #eff5ff;
   --color-paper: #0f172a;
-  --color-line: #e6e3dc;
+  --color-line: #e1e6ed;
   --color-slate-soft: #475569;
   --color-electric: #2563eb;
   --color-electric-soft: #1d4ed8;
@@ -44,8 +44,8 @@
 
 /* Fonts are wired to the next/font variables set in app/layout.tsx. */
 @theme inline {
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--brand-font), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--brand-font), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* ============================================================================
