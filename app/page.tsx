@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Schema, seo } from "@/lib/seo";
 import { Hero } from "@/components/sections/Hero";
 import {
@@ -24,13 +25,19 @@ export default function HomePage() {
       <Schema path={info[0]} title={info[1]} description={info[2]} />
       <Hero />
       <Introduction />
-      <WhatWeBuild />
+      <Suspense fallback={null}>
+        <WhatWeBuild />
+      </Suspense>
       <IndustryList />
-      <RoiCalculator />
+      <Suspense fallback={null}>
+        <RoiCalculator />
+      </Suspense>
       <Process />
       <Benefits />
       <Questions />
-      <Audit />
+      <Suspense fallback={null}>
+        <Audit />
+      </Suspense>
       <StickyCta />
     </>
   );

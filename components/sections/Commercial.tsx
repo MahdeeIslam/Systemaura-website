@@ -17,7 +17,7 @@ export function Introduction() {
             to payment. We look for places where one shared record could save
             your team from copying details or chasing the latest version.
           </p>
-          <Link className="read" href="/about">
+          <Link prefetch={false} className="read" href="/about">
             About Systemaura →
           </Link>
         </div>
@@ -59,7 +59,7 @@ export function Process() {
             create the job and alert the scheduler. Your team still decides when
             to send an installer.
           </p>
-          <Link className="read" href="/case-studies">
+          <Link prefetch={false} className="read" href="/case-studies">
             See examples of problems we solve →
           </Link>
         </div>

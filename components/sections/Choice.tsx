@@ -46,7 +46,7 @@ export function Choice({
           role="tabpanel"
           aria-labelledby={"choice" + i}
           tabIndex={0}
-          hidden={current !== i}
+          data-inactive={current !== i ? "" : undefined}
         >
           {child}
         </div>

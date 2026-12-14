@@ -38,7 +38,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <noscript>
-          <style>{`.choices{display:none!important}[role="tabpanel"][hidden]{display:block!important}[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`.choices{display:none!important}[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <Header menus={menus} />
         <main id="main">{children}</main>

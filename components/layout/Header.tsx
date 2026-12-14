@@ -85,7 +85,7 @@ export function Header({ menus }: { menus: Menu[] }) {
         }}
       >
         <div className="container-x">
-          <Link href="/" className="identity" onClick={close}>
+          <Link prefetch={false} href="/" className="identity" onClick={close}>
             <Logo tone="dark" markSize={48} />
           </Link>
           <button

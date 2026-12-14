@@ -979,3 +979,10 @@ footer :focus-visible {
     white-space: normal;
   }
 }
+
+/* Leave the complete service list readable when scripting is disabled. */
+@media (scripting: enabled) {
+  [role="tabpanel"][data-inactive] {
+    display: none;
+  }
+}
