@@ -23,7 +23,7 @@ export function Hero() {
           ))}
         </svg>
         <div className="container-x spread">
-          <div className="pitch animate-rise">
+          <div className="pitch">
             <h1>Custom software built around your business.</h1>
             <p>
               We build software, websites and automations for businesses in

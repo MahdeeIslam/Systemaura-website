@@ -45,7 +45,11 @@ export function Header({ menus }: { menus: Menu[] }) {
   }, [mobile]);
   return (
     <>
-      <div className="utility">
+      <div
+        className="utility"
+        role="region"
+        aria-label="Company and contact links"
+      >
         <div className="container-x">
           <a href={COMPANY.phoneHref}>
             <Icon name="phone" size={15} />

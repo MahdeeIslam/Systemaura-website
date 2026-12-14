@@ -1,5 +1,5 @@
 "use client";
-import { Children, useState, useEffect, type ReactNode } from "react";
+import { Children, useState, type ReactNode } from "react";
 export function Choice({
   labels,
   children,
@@ -7,16 +7,10 @@ export function Choice({
   labels: string[];
   children: ReactNode;
 }) {
-  const [current, set] = useState<number | null>(null);
-  useEffect(() => set(0), []);
+  const [current, set] = useState(0);
   return (
     <>
-      <div
-        role="tablist"
-        aria-label="Business needs"
-        className="choices"
-        hidden={current === null}
-      >
+      <div role="tablist" aria-label="Business needs" className="choices">
         {labels.map((label, i) => (
           <button
             key={label}
@@ -52,7 +46,7 @@ export function Choice({
           role="tabpanel"
           aria-labelledby={"choice" + i}
           tabIndex={0}
-          hidden={current !== null && current !== i}
+          hidden={current !== i}
         >
           {child}
         </div>

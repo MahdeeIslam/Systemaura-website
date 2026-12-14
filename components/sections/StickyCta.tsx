@@ -35,7 +35,7 @@ export function StickyCta() {
     <div
       className={cn(
         "fixed inset-x-0 bottom-0 z-40 transition-transform duration-300 ease-out motion-reduce:transition-none",
-        show ? "translate-y-0" : "translate-y-full",
+        show ? "translate-y-0" : "invisible translate-y-full",
       )}
       inert={!show}
     >
