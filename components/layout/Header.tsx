@@ -157,9 +157,9 @@ export function Header({ menus }: { menus: Menu[] }) {
                   id={"links" + href}
                 >
                   {links.map((l) => (
-                    <Link prefetch={false} key={l.href} href={l.href}>
+                    <a key={l.href} href={l.href}>
                       {l.label}
-                    </Link>
+                    </a>
                   ))}
                 </div>
               </div>

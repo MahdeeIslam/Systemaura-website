@@ -1,5 +1,4 @@
 import { menus } from "@/lib/navigation";
-import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { Icon } from "@/components/ui/Icon";
 import { NAV, COMPANY } from "@/lib/content";
@@ -31,13 +30,12 @@ export function Footer() {
               { href: "/privacy", label: "Privacy and terms" },
             ].map((item) => (
               <li key={item.href}>
-                <Link
-                  prefetch={false}
+                <a
                   href={item.href}
                   className="text-sm text-white/75 transition-colors hover:text-copper-light"
                 >
                   {item.label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
@@ -90,7 +88,7 @@ export function Footer() {
           <p>
             © {year} {COMPANY.name}. All rights reserved.
           </p>
-          <p>Better operations, less manual work, more profits.</p>
+          <p>Software development in Melbourne, Australia.</p>
         </div>
       </div>
     </footer>
@@ -102,9 +100,9 @@ function groupLinks(m: (typeof menus)[number]) {
     <>
       <h2>{m.label}</h2>
       {m.links.map((l) => (
-        <Link key={l.href} prefetch={false} href={l.href}>
+        <a key={l.href} href={l.href}>
           {l.label}
-        </Link>
+        </a>
       ))}
     </>
   );

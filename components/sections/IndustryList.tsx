@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Photo, scene } from "../Photo";
 import { INDUSTRY_PAGES } from "@/lib/content";
 export function IndustryList({ full = false }: { full?: boolean }) {
@@ -17,14 +16,14 @@ export function IndustryList({ full = false }: { full?: boolean }) {
         </div>
         <div>
           {INDUSTRY_PAGES.map((i) => (
-            <Link key={i.slug} prefetch={false} href={"/industries/" + i.slug}>
+            <a key={i.slug} href={"/industries/" + i.slug}>
               {full && <Photo name={scene(i.slug)} />}
               <div>
                 <strong>{i.name}</strong>
                 {full && <p>{i.headline}</p>}
               </div>
               <span aria-hidden>↗</span>
-            </Link>
+            </a>
           ))}
         </div>
       </div>
