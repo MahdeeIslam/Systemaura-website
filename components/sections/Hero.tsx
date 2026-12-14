@@ -1,62 +1,20 @@
-import { Button } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { DashboardDemo } from "@/components/dashboard/DashboardDemo";
-
-/* Homepage section 1 — Hero (light) with the illustrative demo dashboard. */
-export function Hero() {
-  return (
-    <section className="relative overflow-hidden bg-canvas pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36">
-      {/* Very light supporting background */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="circuit-grid absolute right-0 top-0 h-96 w-96 opacity-60" />
-        <div className="glow-blue absolute -left-24 top-10 h-96 w-96" />
-        <div className="glow-copper absolute right-10 top-64 h-72 w-72 opacity-70" />
-      </div>
-
-      <div className="container-x relative grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
-        {/* Copy */}
-        <div>
-          <div className="animate-rise" style={{ animationDelay: "0ms" }}>
-            <Eyebrow>Systems That Drive Growth</Eyebrow>
-          </div>
-
-          <h1
-            className="animate-rise mt-5 max-w-xl text-balance font-display text-4xl font-bold leading-[1.08] text-navy sm:text-5xl lg:text-[3.4rem]"
-            style={{ animationDelay: "70ms" }}
-          >
-            Better operations, less manual work,{" "}
-            <span className="text-copper">more profits.</span>
-          </h1>
-
-          <p
-            className="animate-rise mt-6 max-w-lg text-lg leading-relaxed text-slate"
-            style={{ animationDelay: "140ms" }}
-          >
-            We build custom software and automation in Melbourne to reduce manual work,
-            save time and help your business make more money.
-          </p>
-
-          <div
-            className="animate-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
-            style={{ animationDelay: "210ms" }}
-          >
-            <Button href="/contact" size="lg" withArrow>
-              Book Free Operational Audit
-            </Button>
-            <Button href="#how-it-works" size="lg" variant="secondary">
-              See How It Works
-            </Button>
-          </div>
-        </div>
-
-        {/* Demo dashboard */}
-        <div
-          className="animate-rise lg:pl-2"
-          style={{ animationDelay: "160ms" }}
-        >
-          <DashboardDemo />
-        </div>
-      </div>
-    </section>
-  );
-}
+import Link from "next/link";
+import {COMPANY} from "@/lib/content";
+import {Icon} from "@/components/ui/Icon";
+import {Operations} from "@/components/dashboard/Operations";
+export function Hero(){return <>
+<section className="lead">
+<svg viewBox="0 0 1440 630" preserveAspectRatio="none" className="contours" aria-hidden="true">
+{Array.from({length:17},(_,i)=><path key={i} d={`M-30 ${465+i*16} Q360 ${740+i*6} 700 ${469+i*13} T1490 ${-40+i*25}`} stroke="white" opacity=".09" fill="none"/>)}
+</svg>
+<div className="container-x spread">
+<div className="pitch animate-rise">
+<h1>Custom software built around your business.</h1>
+<p>We build software, websites and automations for businesses in Melbourne and across Australia. Manage quotes, track jobs and cut down on admin.</p>
+<div className="actions"><Link className="action light" prefetch={false} href="/contact"><span>Book a free <span className="hidden sm:inline">operational </span>audit</span> <Icon name="arrow-right" size={18}/></Link><a className="action outline" href={COMPANY.phoneHref}><Icon name="phone" size={18}/>Call us</a></div>
+</div>
+<Operations/>
+</div></section>
+<div className="facts"><ul className="container-x">
+{([["building","Based in Melbourne"],["website","Serving Australia"],["system","Custom software"],["calendar","Free operational audit"]] as const).map(([name,text])=><li key={name}><Icon name={name} size={32}/>{text}</li>)}</ul></div>
+</>}
