@@ -14,7 +14,9 @@ export function StickyCta() {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
+      const form = document.getElementById("audit");
       const nearBottom =
+        (form && form.getBoundingClientRect().top < window.innerHeight) ||
         y + window.innerHeight > document.body.scrollHeight - 240;
       setShow(y > 600 && !nearBottom);
     };
@@ -33,18 +35,18 @@ export function StickyCta() {
     <div
       className={cn(
         "fixed inset-x-0 bottom-0 z-40 transition-transform duration-300 ease-out motion-reduce:transition-none",
-        show ? "translate-y-0" : "translate-y-full",
+        show ? "translate-y-0" : "invisible translate-y-full",
       )}
       inert={!show}
     >
       <div className="container-x pb-3">
-        <div className="flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-navy to-[#15233f] px-4 py-3 shadow-lift ring-1 ring-white/10 sm:px-5">
+        <div className="flex items-center justify-between gap-3 rounded-2xl bg-navy px-4 py-3 shadow-lift ring-1 ring-white/10 sm:px-5">
           <div className="min-w-0">
             <p className="font-display text-sm font-bold text-white sm:text-base">
-              Let&rsquo;s make your operations better.
+              Where does work get held up?
             </p>
             <p className="hidden text-xs text-white/60 sm:block">
-              Less manual work. More time. More profits.
+              Talk us through one task in a free audit.
             </p>
           </div>
           <div className="flex items-center gap-1.5">
