@@ -78,12 +78,12 @@ export const SERVICES: ServiceDetail[] = [
     title: "Custom Systems",
     outcome: "Tailored business systems built around your unique workflows.",
     problem:
-      "Standard tools can force your team to work the way the software wants, not the way your business actually runs. The result is double handling, spreadsheets everywhere and information that lives in someone's head.",
+      "A revised order can leave the office and workshop working from different drawings.",
     includes: [
-      "A system mapped to how your jobs, quotes and orders really flow",
-      "One place for your team to see the status of every job",
-      "Clear roles and permissions so the right people see the right things",
-      "Reporting that tells you what's making and costing you money",
+      "Revision history for quotes and drawings",
+      "Job status by room or delivery",
+      "Permissions for approving changes",
+      "Quoted and actual material costs",
     ],
     result:
       "Estimators, workshop staff and accounts can check the same job history before making a change.",
@@ -93,13 +93,12 @@ export const SERVICES: ServiceDetail[] = [
     title: "Automations",
     outcome:
       "We automate repetitive tasks and make everyday work run smoother.",
-    problem:
-      "Your best people spend hours every week copying records, chasing updates and retyping the same information. That time is expensive and it's slowing everything down.",
+    problem: "A booking can sit in an inbox while the crew waits for a date.",
     includes: [
-      "Automatic customer updates at each stage of a job",
-      "Quotes, invoices and reminders that send themselves",
-      "Handovers between your team that happen without chasing",
-      "Alerts when something needs attention so nothing slips",
+      "Confirmation after approval",
+      "Reminder rules for overdue quotes",
+      "Task assignment by service area",
+      "An exception list for missing details",
     ],
     result:
       "A coordinator can check outstanding exceptions while customers receive updates as work progresses.",
@@ -110,27 +109,27 @@ export const SERVICES: ServiceDetail[] = [
     outcome:
       "Powerful internal tools that improve efficiency and data visibility.",
     problem:
-      "Once you grow past a few people, spreadsheets and group chats stop keeping up. Nobody has a clear, live picture of what's happening across jobs and teams.",
+      "A site supervisor needs to report a delay while the office is still planning tomorrow’s work.",
     includes: [
-      "A live dashboard of every job, order and deadline",
-      "Tools your team can use on the floor, on site or on the road",
-      "Live visibility for managers without asking for updates",
-      "Access permissions and a backup plan for important records",
+      "A shared schedule",
+      "Site notes and photo uploads",
+      "A view of jobs waiting on materials",
+      "Permissions for supervisors and subcontractors",
     ],
     result:
-      "Everyone works from the same live picture, managers get answers at a glance and your business can scale without losing control.",
+      "The coordinator can reassign a crew before it leaves for a delayed job.",
   },
   {
     icon: "website",
     title: "Websites",
     outcome: "Business websites that generate leads and build trust.",
     problem:
-      "A slow or dated website quietly costs you work. Prospects judge your business in seconds and a confusing site sends them straight to a competitor.",
+      "When a request arrives without a suburb or job type, the estimator has to call back before they can allocate it.",
     includes: [
-      "A fast, modern site that loads quickly on any device",
-      "Clear messaging that turns visitors into enquiries",
-      "Built so you can be found by the customers searching for you",
-      "Easy to update as your business changes",
+      "Service pages with coverage areas",
+      "Enquiry fields specific to each trade",
+      "Mobile layouts for customers on site",
+      "Editable project examples",
     ],
     result:
       "Visitors can see which services cover their needs and request a quote with the details your estimator needs.",
@@ -140,12 +139,12 @@ export const SERVICES: ServiceDetail[] = [
     title: "Integrations",
     outcome: "We connect your existing tools so everything works together.",
     problem:
-      "Most businesses run on a patchwork of tools that don't talk to each other so the same information gets typed in three times and things fall through the gaps between them.",
+      "A customer updates their address in the booking tool. The invoice still shows the old one.",
     includes: [
-      "Your existing tools connected so data flows automatically",
-      "No more retyping the same details in different places",
-      "Information kept in sync across your whole operation",
-      "One reliable source of truth your team can trust",
+      "Record matching by customer ID",
+      "Rules for which address to update",
+      "A log of successful transfers",
+      "Review of unmatched records",
     ],
     result:
       "A change in one system can update the matching record in another. Staff can review failed transfers before a customer is affected.",

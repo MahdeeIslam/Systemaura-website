@@ -1,7 +1,7 @@
-import Link from "next/link";
+import { menus } from "@/lib/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { Icon } from "@/components/ui/Icon";
-import { NAV, INDUSTRIES, COMPANY } from "@/lib/content";
+import { NAV, COMPANY } from "@/lib/content";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -9,12 +9,12 @@ export function Footer() {
   return (
     <footer className="bg-navy text-white">
       {/* Link columns */}
-      <div className="container-x grid grid-cols-2 gap-10 py-14 lg:grid-cols-4">
+      <div className="container-x grid grid-cols-2 gap-10 py-14 lg:grid-cols-5">
         <div className="col-span-2 lg:col-span-1">
           <Logo idSuffix="footer" markSize={40} tone="dark" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
-            We build the systems, automations and websites that help busy
-            businesses cut manual work and run smoother.
+            Custom software, websites and business automation for teams in
+            Melbourne and across Australia.
           </p>
         </div>
 
@@ -30,37 +30,27 @@ export function Footer() {
               { href: "/privacy", label: "Privacy and terms" },
             ].map((item) => (
               <li key={item.href}>
-                <Link
-                  prefetch={false}
+                <a
                   href={item.href}
                   className="text-sm text-white/75 transition-colors hover:text-copper-light"
                 >
                   {item.label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
         </nav>
 
-        <nav aria-label="Industries">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
-            Industries
-          </h2>
-          <ul className="mt-4 space-y-3">
-            {INDUSTRIES.map((ind) => (
-              <li key={ind.slug}>
-                <Link
-                  prefetch={false}
-                  href={ind.hasPage ? `/industries/${ind.slug}` : "/industries"}
-                  className="text-sm text-white/75 transition-colors hover:text-copper-light"
-                >
-                  {ind.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div>
+          {menus.slice(0, 2).map((m) => (
+            <nav className="footnav" key={m.href} aria-label={m.label}>
+              {groupLinks(m)}
+            </nav>
+          ))}
+        </div>
+        <nav className="footnav" aria-label="Industries">
+          {groupLinks(menus[2])}
         </nav>
-
         <div className="col-span-2 min-w-0 break-words lg:col-span-1">
           <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
             Get in touch
@@ -98,9 +88,22 @@ export function Footer() {
           <p>
             © {year} {COMPANY.name}. All rights reserved.
           </p>
-          <p>Better operations, less manual work, more profits.</p>
+          <p>Software development in Melbourne, Australia.</p>
         </div>
       </div>
     </footer>
+  );
+}
+
+function groupLinks(m: (typeof menus)[number]) {
+  return (
+    <>
+      <h2>{m.label}</h2>
+      {m.links.map((l) => (
+        <a key={l.href} href={l.href}>
+          {l.label}
+        </a>
+      ))}
+    </>
   );
 }

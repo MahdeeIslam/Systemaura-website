@@ -16,11 +16,10 @@ type Variant = "primary" | "secondary" | "ghost";
 type Size = "md" | "lg";
 
 const base =
-  "group/btn inline-flex items-center justify-center gap-2 rounded-xl font-semibold leading-none tracking-tight transition-all duration-150 ease-out active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
+  "group/btn inline-flex items-center justify-center gap-2 rounded-full font-semibold leading-none tracking-tight transition-all duration-150 ease-out active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-blue text-white shadow-[0_6px_20px_-8px_rgba(37,99,235,0.5)] hover:-translate-y-0.5 hover:bg-blue-strong hover:shadow-[0_12px_28px_-8px_rgba(37,99,235,0.55)] active:translate-y-0",
+  primary: "bg-blue-strong text-white hover:bg-navy",
   secondary:
     "border border-copper/60 bg-surface text-navy hover:-translate-y-0.5 hover:border-copper-light hover:bg-copper/[0.06] active:translate-y-0",
   ghost: "text-slate hover:text-blue",

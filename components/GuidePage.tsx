@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
+import { Photo, scene } from "./Photo";
+import { RecordVisual } from "./sections/WhatWeBuild";
 import { notFound } from "next/navigation";
 import { PageHero } from "./layout/PageHero";
 import { Section } from "./ui/Section";
@@ -24,9 +25,9 @@ export function Directory({ group }: { group: Group }) {
       <h2 className="font-display text-3xl font-semibold">
         {group === "services"
           ? "Explore our services"
-          : "Where would you like to start?"}
+          : "Find the step you need help with"}
       </h2>
-      <div className="mt-8 grid gap-5 md:grid-cols-2">
+      <div className="mt-6">
         {guides
           .filter((g) => g.group === group)
           .map((g) => (
@@ -34,12 +35,15 @@ export function Directory({ group }: { group: Group }) {
               prefetch={false}
               key={g.slug}
               href={pathFor(g)}
-              className="rounded-2xl border border-line bg-surface p-7 transition hover:border-blue"
+              className="indexrow"
             >
+              {group === "resources" && <Photo name={scene(g.slug)} />}
               <h3 className="font-display text-xl font-semibold text-blue">
                 {g.title} →
               </h3>
-              <p className="mt-3 leading-7 text-slate">{g.description}</p>
+              {group !== "resources" && (
+                <p className="leading-7 text-slate">{g.description}</p>
+              )}
             </Link>
           ))}
       </div>
@@ -53,7 +57,9 @@ export function Hub({ group }: { group: Group }) {
       <Schema path={"/" + group} title={title} description={description} />
       <PageHero
         title={title}
-        eyebrow={group === "resources" ? "Practical guides" : "Business workflows"}
+        eyebrow={
+          group === "resources" ? "Practical guides" : "Business workflows"
+        }
         intro={description}
       />
       <Directory group={group} />
@@ -89,7 +95,18 @@ export function routes(group: Group) {
             author={article?.author}
             picture={article?.picture}
           />
-          <PageHero eyebrow={group} title={title} intro={description} />
+          <PageHero
+            visual={
+              group === "solutions" ? (
+                <RecordVisual slug={g.slug} />
+              ) : (
+                <Photo priority name={scene(g.slug)} />
+              )
+            }
+            eyebrow={group}
+            title={title}
+            intro={description}
+          />
           <Section tone="soft" className="!py-12">
             <nav aria-label="Breadcrumb" className="mb-10 text-sm text-slate">
               <Link href="/">Home</Link> /{" "}
@@ -115,16 +132,21 @@ export function routes(group: Group) {
                     )}
                   </p>
                 )}
-                {article?.picture && (
-                  <Image
-                    src={article.picture}
-                    width={1200}
-                    height={630}
-                    alt=""
-                  />
+                {article && (
+                  <nav aria-label="In this article">
+                    {g.sections.map(([heading], i) => (
+                      <a
+                        key={heading}
+                        href={"#part" + i}
+                        className="block text-blue underline py-2"
+                      >
+                        {heading}
+                      </a>
+                    ))}
+                  </nav>
                 )}
-                {g.sections.map(([heading, body]) => (
-                  <section key={heading}>
+                {g.sections.map(([heading, body], i) => (
+                  <section id={"part" + i} key={heading}>
                     <h2 className="font-display text-2xl font-semibold">
                       {heading}
                     </h2>
@@ -141,8 +163,38 @@ export function routes(group: Group) {
                     </p>
                   </section>
                 )}
+                {group === "services" && (
+                  <section className="story">
+                    <h2 className="text-2xl font-semibold">
+                      Planning the first release
+                    </h2>
+                    <p>
+                      Choose one job and agree on what should happen at each
+                      step. Test the proposed changes with sample records before
+                      moving live work across.
+                    </p>
+                    <div className="mt-6">
+                      <RecordVisual slug={g.slug} />
+                    </div>
+                    <details className="mt-6 border-y border-line py-5">
+                      <summary className="font-semibold">
+                        What should we bring to the first conversation?
+                      </summary>
+                      <p>
+                        {g.slug === "website-development"
+                          ? "A common customer question and the fields you need to arrange a call."
+                          : g.slug === "software-integration"
+                            ? "The names of the two systems and a list of fields that need to match."
+                            : g.slug === "business-automation"
+                              ? "One routine task and an example of when someone needs to intervene."
+                              : "A blank job sheet and a list of people who update it."}{" "}
+                        Leave out personal details.
+                      </p>
+                    </details>
+                  </section>
+                )}
               </article>
-              <aside className="rounded-2xl border border-line bg-surface p-7">
+              <aside className="border-t-4 border-blue bg-surface p-6">
                 <h2 className="font-display text-xl font-semibold">
                   Related reading
                 </h2>

@@ -1,136 +1,190 @@
 "use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand/Logo";
-import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { NAV, COMPANY } from "@/lib/content";
-import { cn } from "@/lib/cn";
-
-export function Header() {
-  const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-
+import { COMPANY } from "@/lib/content";
+type Menu = {
+  label: string;
+  href: string;
+  links: { label: string; href: string }[];
+};
+export function Header({ menus }: { menus: Menu[] }) {
+  const [mobile, setMobile] = useState(false);
+  const [open, setOpen] = useState("");
+  const head = useRef<HTMLElement>(null),
+    toggle = useRef<HTMLButtonElement>(null);
+  const path = usePathname();
+  function close() {
+    setOpen("");
+    setMobile(false);
+  }
+  useEffect(close, [path]);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const away = (e: Event) => {
+      if (!head.current?.contains(e.target as Node)) close();
+    };
+    const resize = () => {
+      if (innerWidth >= 1100) close();
+    };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("focusin", away);
+    window.addEventListener("resize", resize);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("focusin", away);
+      window.removeEventListener("resize", resize);
+    };
   }, []);
-
-  useEffect(() => setMenuOpen(false), [pathname]);
-
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (mobile) document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [menuOpen]);
-
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
-
+  }, [mobile]);
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-200 ease-out",
-        scrolled || menuOpen
-          ? "border-b border-hair bg-canvas/80 shadow-soft backdrop-blur-md"
-          : "border-b border-transparent bg-transparent",
-      )}
-    >
+    <>
       <div
-        className={cn(
-          "container-x flex items-center justify-between transition-all duration-200",
-          scrolled ? "h-16" : "h-20",
-        )}
+        className="utility"
+        role="region"
+        aria-label="Company and contact links"
       >
-        <Link href="/" className="rounded-lg">
-          <Logo markSize={scrolled ? 34 : 38} />
-        </Link>
-
-        {/* Desktop nav with sliding underline */}
-        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
-          {NAV.map((item) => {
-            const active = isActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                prefetch={false}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "group relative text-sm font-medium transition-colors",
-                  active ? "text-blue" : "text-slate hover:text-navy",
-                )}
-              >
-                {item.label}
-                <span
-                  className={cn(
-                    "absolute -bottom-1.5 left-0 h-0.5 rounded-full bg-blue transition-all duration-200 ease-out",
-                    active ? "w-full" : "w-0 group-hover:w-full",
-                  )}
-                  aria-hidden="true"
-                />
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <div className="hidden sm:block">
-            <Button href="/contact" size="md" withArrow>
-              Book Free Audit
-            </Button>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-hair bg-surface text-navy transition-colors hover:border-blue lg:hidden"
-          >
-            <Icon name={menuOpen ? "x" : "menu"} size={22} />
-          </button>
+        <div className="container-x">
+          <a href={COMPANY.phoneHref}>
+            <Icon name="phone" size={15} />
+            {COMPANY.phone}
+          </a>
+          <a href={"mailto:" + COMPANY.email}>
+            <Icon name="mail" size={15} />
+            {COMPANY.email}
+          </a>
+          <Link prefetch={false} href="/about">
+            About us
+          </Link>
+          <Link prefetch={false} href="/case-studies">
+            Case studies
+          </Link>
+          <Link prefetch={false} href="/contact">
+            Contact
+          </Link>
         </div>
       </div>
-
-      {/* Mobile menu */}
-      <div
-        id="mobile-menu"
-        hidden={!menuOpen}
-        className="border-t border-hair bg-canvas lg:hidden"
+      <header
+        ref={head}
+        className="mast"
+        onKeyDown={(e) => {
+          if (e.key !== "Escape") return;
+          if (open) {
+            document.getElementById("button" + open)?.focus();
+            setOpen("");
+          } else if (mobile) {
+            close();
+            toggle.current?.focus();
+          }
+        }}
       >
-        <nav
-          aria-label="Mobile"
-          className="container-x flex flex-col gap-1 py-4"
-        >
-          {NAV.map((item) => (
+        <div className="container-x">
+          <Link prefetch={false} href="/" className="identity" onClick={close}>
+            <Logo tone="dark" markSize={48} />
+          </Link>
+          <button
+            className="burger"
+            ref={toggle}
+            aria-label={mobile ? "Close menu" : "Open menu"}
+            aria-expanded={mobile}
+            aria-controls="mobile-menu"
+            onClick={() => {
+              setOpen("");
+              setMobile(!mobile);
+            }}
+          >
+            <Icon name={mobile ? "x" : "menu"} />
+          </button>
+          <nav
+            id="mobile-menu"
+            aria-label="Primary"
+            className={mobile ? "expanded" : ""}
+            onClick={(e) => {
+              if ((e.target as Element).closest("a")) close();
+            }}
+          >
             <Link
-              key={item.href}
               prefetch={false}
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              className={cn(
-                "rounded-lg px-3 py-3 text-base font-medium transition-colors",
-                isActive(item.href)
-                  ? "bg-mist text-blue"
-                  : "text-slate hover:bg-mist hover:text-navy",
-              )}
+              href="/"
+              aria-current={path === "/" ? "page" : undefined}
             >
-              {item.label}
+              Home
             </Link>
-          ))}
-          <Button href="/contact" size="lg" className="mt-3 w-full">
-            {COMPANY.primaryCta}
-          </Button>
-        </nav>
-      </div>
-    </header>
+            {menus.map(({ label, href, links }) => (
+              <div
+                key={href}
+                className="navgroup"
+                onBlur={(e) => {
+                  if (
+                    !e.currentTarget.contains(e.relatedTarget) &&
+                    open === href
+                  )
+                    setOpen("");
+                }}
+              >
+                <Link
+                  prefetch={false}
+                  href={href}
+                  aria-current={path === href ? "page" : undefined}
+                >
+                  {label}
+                </Link>
+                <button
+                  id={"button" + href}
+                  aria-label={label + " menu"}
+                  aria-controls={"links" + href}
+                  aria-expanded={open === href}
+                  onClick={() => setOpen(open === href ? "" : href)}
+                >
+                  <svg width="13" height="8" aria-hidden="true">
+                    <path
+                      d="M1 1l5.5 5.5L12 1"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                    />
+                  </svg>
+                </button>
+                <div
+                  className="drop"
+                  hidden={open !== href}
+                  id={"links" + href}
+                >
+                  {links.map((l) => (
+                    <a key={l.href} href={l.href}>
+                      {l.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <Link prefetch={false} href="/resources">
+              Resources
+            </Link>
+            <Link className="smallnav" prefetch={false} href="/about">
+              About us
+            </Link>
+            <Link className="smallnav" prefetch={false} href="/case-studies">
+              Case studies
+            </Link>
+            <Link prefetch={false} href="/contact">
+              Contact
+            </Link>
+            <a className="smallnav" href={COMPANY.phoneHref}>
+              {COMPANY.phone}
+            </a>
+            <Link prefetch={false} href="/contact" className="action light">
+              Book a free audit <Icon name="arrow-right" size={18} />
+            </Link>
+          </nav>
+        </div>
+      </header>
+    </>
   );
 }
