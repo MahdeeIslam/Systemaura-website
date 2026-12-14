@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { Schema, seo } from "@/lib/seo";
+
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -7,12 +8,6 @@ import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { LogoMark } from "@/components/brand/Logo";
-
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "SystemAura is a Melbourne team that cares about your business outcomes, not the technology. We build operations-first systems around how you actually work.",
-};
 
 const VALUES = [
   {
@@ -23,7 +18,7 @@ const VALUES = [
   },
   {
     icon: "system" as const,
-    title: "Operations-first",
+    title: "Operations first",
     description:
       "We map how your business actually runs before we build anything. The system serves the operation, never the other way around.",
   },
@@ -41,18 +36,25 @@ const VALUES = [
   },
 ];
 
+const info = [
+  "/about",
+  "Our Melbourne software team",
+  "Meet Systemaura Solutions and learn how we map your day, identify costly manual work and plan software around your business.",
+] as const;
+export const metadata = seo(...info);
 export default function AboutPage() {
   return (
     <>
+      <Schema path={info[0]} title={info[1]} description={info[2]} />
       <PageHero
-        eyebrow="About SystemAura"
+        eyebrow="About Systemaura"
         title={
           <>
             Most agencies talk about technology.{" "}
             <span className="text-electric">We talk about your business.</span>
           </>
         }
-        intro="We're a Melbourne team that believes operations-heavy businesses don't need more buzzwords — they need their day to run smoother."
+        intro="We're a Melbourne team that believes busy businesses don't need more buzzwords. They need their day to run smoother."
       />
 
       {/* Story */}
@@ -60,26 +62,24 @@ export default function AboutPage() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col gap-5 text-base leading-relaxed text-slate-soft">
             <p>
-              SystemAura started with a simple observation: growing trade and
-              manufacturing businesses lose enormous amounts of time and money to
-              manual work, double handling and disconnected tools — and almost
-              nobody talks about it in plain language.
+              A site measure changes. The estimator updates the quote but the
+              workshop still has the old drawing. By the time the installer
+              notices, the team has spent hours making the wrong part.
             </p>
             <p>
-              Most agencies lead with the technology. The platforms, the
-              frameworks, the acronyms. But business owners don&rsquo;t care about
-              any of that. They care about getting their evenings back, getting
-              paid faster, and being able to grow without everything falling
-              through the cracks.
+              Our Melbourne team looks for moments like this in the way a
+              business handles orders, schedules and customer updates. We ask
+              the people doing the work where they lose time and how they spot
+              a mistake.
             </p>
             <p className="border-l-2 border-copper pl-5 text-lg font-medium text-paper">
-              So that&rsquo;s what we lead with. We start with how your business
-              actually works — your jobs, quotes, installs and follow-ups — and
-              only then decide what to build.
+              Before we suggest software, we trace a job from the first enquiry
+              to the final payment.
             </p>
             <p>
-              The result is systems that feel less like software and more like a
-              better way to run the business. That&rsquo;s the whole point.
+              Sometimes a clearer handover is enough. When the same issue
+              keeps coming back, we can build a shared system or connect
+              the tools your team already uses.
             </p>
           </div>
 
@@ -110,7 +110,7 @@ export default function AboutPage() {
       <Section tone="soft">
         <SectionHeading
           eyebrow="What We Believe"
-          title="An operations-first philosophy"
+          title="How we put operations first"
         />
         <div className="mt-12 grid gap-5 sm:grid-cols-2">
           {VALUES.map((value, i) => (
@@ -133,7 +133,7 @@ export default function AboutPage() {
 
       <CtaSection
         heading="Let's talk about your business"
-        sub="The best way to understand how we work is to experience it. Book a free Operational Audit — practical, tailored, no obligation."
+        sub="The best way to understand how we work is to experience it. Book a free Operational Audit for practical advice with no obligation."
       />
     </>
   );

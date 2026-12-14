@@ -73,7 +73,7 @@ export function Workflow() {
         eyebrow="How It Works"
         title={
           <>
-            We turn manual, time-consuming work into{" "}
+            We turn repetitive manual work into{" "}
             <span className="text-blue">smart</span>,{" "}
             <span className="text-copper">automated</span> systems.
           </>

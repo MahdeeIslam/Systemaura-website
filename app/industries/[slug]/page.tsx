@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Schema, seo } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/PageHero";
@@ -26,10 +28,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const ind = getIndustry(slug);
   if (!ind) return { title: "Industry" };
-  return {
-    title: `${ind.name} Systems`,
-    description: ind.intro,
-  };
+  return seo("/industries/" + slug, ind.name + " software", ind.intro);
 }
 
 export default async function IndustryPage({
@@ -43,6 +42,11 @@ export default async function IndustryPage({
 
   return (
     <>
+      <Schema
+        path={"/industries/" + slug}
+        title={ind.name + " software"}
+        description={ind.intro}
+      />
       <PageHero
         eyebrow={`Industries · ${ind.name}`}
         title={ind.headline}
@@ -56,20 +60,20 @@ export default async function IndustryPage({
           eyebrow="Sound Familiar?"
           title="The challenges you know too well"
         />
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {ind.pains.map((pain, i) => (
             <Reveal key={pain} delay={i * 60}>
-              <li className="flex items-start gap-3 rounded-xl border border-line bg-ink-card p-5">
+              <div className="flex items-start gap-3 rounded-xl border border-line bg-ink-card p-5">
                 <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-copper/10 text-copper ring-1 ring-inset ring-copper/20">
                   <Icon name="eye-off" size={15} />
                 </span>
                 <span className="text-sm leading-relaxed text-paper/90">
                   {pain}
                 </span>
-              </li>
+              </div>
             </Reveal>
           ))}
-        </ul>
+        </div>
       </Section>
 
       {/* How we solve them */}
@@ -127,9 +131,14 @@ export default async function IndustryPage({
         </Reveal>
       </Section>
 
+      <div className="container-x pb-12">
+        <Link className="font-semibold text-blue" href="/solutions">
+          Explore business solutions →
+        </Link>
+      </div>
       <CtaSection
         heading={`See what's possible for your ${ind.name.toLowerCase()} business`}
-        sub="Book a free Operational Audit and we'll show you exactly where time and money are leaking — and how to fix it."
+        sub="Book a free Operational Audit and we'll show you exactly where time and money are leaking and how to fix it."
       />
     </>
   );

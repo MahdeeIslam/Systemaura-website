@@ -12,8 +12,8 @@ export function Industries() {
     <Section tone="ink">
       <SectionHeading
         eyebrow="Who We Help"
-        title="Built for operations-heavy businesses"
-        intro="People trust specialists — so we focus on the industries we know best."
+        title="Built for busy businesses"
+        intro="People trust specialists so we focus on the industries we know best."
       />
 
       <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">

@@ -1,17 +1,8 @@
-/* ============================================================================
-   SystemAura Solutions — Site content
-   ----------------------------------------------------------------------------
-   All user-facing copy lives here so it can be edited in one place without
-   touching layout code. Tone rules: outcome-focused, plain verbs, active voice,
-   no jargon (never "React", "AI", "API", "integration" or "development" in
-   anything a customer reads).
-   ============================================================================ */
-
 import type { IconName } from "@/components/ui/Icon";
 
 export const COMPANY = {
-  name: "SystemAura Solutions",
-  shortName: "SystemAura",
+  name: "Systemaura Solutions",
+  shortName: "Systemaura",
   location: "Melbourne",
   email: "systemaurasolutions@gmail.com",
   phone: "+61 413 480 902",
@@ -66,7 +57,7 @@ export const SOLUTIONS: Solution[] = [
   {
     icon: "website",
     title: "Websites",
-    outcome: "Modern, high-converting websites that generate leads and build trust.",
+    outcome: "Modern, business websites that generate leads and build trust.",
   },
   {
     icon: "integration",
@@ -87,7 +78,7 @@ export const SERVICES: ServiceDetail[] = [
     title: "Custom Systems",
     outcome: "Tailored business systems built around your unique workflows.",
     problem:
-      "Off-the-shelf tools force your team to work the way the software wants, not the way your business actually runs. The result is double handling, spreadsheets everywhere, and information that lives in someone's head.",
+      "Standard tools can force your team to work the way the software wants, not the way your business actually runs. The result is double handling, spreadsheets everywhere and information that lives in someone's head.",
     includes: [
       "A system mapped to how your jobs, quotes and orders really flow",
       "One place for your team to see the status of every job",
@@ -95,22 +86,23 @@ export const SERVICES: ServiceDetail[] = [
       "Reporting that tells you what's making and costing you money",
     ],
     result:
-      "Your whole operation runs from one source of truth — less double handling, fewer mistakes, and decisions backed by real numbers.",
+      "Your whole operation runs from one source of truth, with less double handling, fewer mistakes and decisions backed by real numbers.",
   },
   {
     icon: "automation",
     title: "Automations",
-    outcome: "We automate repetitive tasks and make everyday work run smoother.",
+    outcome:
+      "We automate repetitive tasks and make everyday work run smoother.",
     problem:
-      "Your best people spend hours every week on copy-paste admin, chasing updates and re-entering the same information. That time is expensive and it's slowing everything down.",
+      "Your best people spend hours every week on copying records, chasing updates and retyping the same information. That time is expensive and it's slowing everything down.",
     includes: [
       "Automatic customer updates at each stage of a job",
       "Quotes, invoices and reminders that send themselves",
-      "Hand-offs between your team that happen without chasing",
+      "Handovers between your team that happen without chasing",
       "Alerts when something needs attention so nothing slips",
     ],
     result:
-      "Hours of manual admin disappear every week, your team focuses on the work that matters, and customers feel looked after automatically.",
+      "You can spend less time on admin, your team focuses on the work that matters and customers feel looked after automatically.",
   },
   {
     icon: "app",
@@ -122,41 +114,41 @@ export const SERVICES: ServiceDetail[] = [
     includes: [
       "A live dashboard of every job, order and deadline",
       "Tools your team can use on the floor, on site or on the road",
-      "Real-time visibility for managers without asking for updates",
+      "Live visibility for managers without asking for updates",
       "Information that's secure, backed up and always up to date",
     ],
     result:
-      "Everyone works from the same live picture, managers get answers at a glance, and your business can scale without losing control.",
+      "Everyone works from the same live picture, managers get answers at a glance and your business can scale without losing control.",
   },
   {
     icon: "website",
     title: "Websites",
-    outcome: "High-converting websites that generate leads and build trust.",
+    outcome: "Business websites that generate leads and build trust.",
     problem:
-      "A slow or dated website quietly costs you work. Prospects judge your business in seconds, and a confusing site sends them straight to a competitor.",
+      "A slow or dated website quietly costs you work. Prospects judge your business in seconds and a confusing site sends them straight to a competitor.",
     includes: [
-      "A fast, modern site that loads instantly on any device",
+      "A fast, modern site that loads quickly on any device",
       "Clear messaging that turns visitors into enquiries",
       "Built so you can be found by the customers searching for you",
       "Easy to update as your business changes",
     ],
     result:
-      "A website that works as your best salesperson — bringing in qualified enquiries around the clock and making your business look as good as it is.",
+      "A website that works as your best salesperson, bringing in qualified enquiries around the clock and making your business look as good as it is.",
   },
   {
     icon: "integration",
     title: "Integrations",
     outcome: "We connect your existing tools so everything works together.",
     problem:
-      "Most businesses run on a patchwork of tools that don't talk to each other — so the same information gets typed in three times and things fall through the gaps between them.",
+      "Most businesses run on a patchwork of tools that don't talk to each other so the same information gets typed in three times and things fall through the gaps between them.",
     includes: [
       "Your existing tools connected so data flows automatically",
-      "No more re-entering the same details in different places",
+      "No more retyping the same details in different places",
       "Information kept in sync across your whole operation",
       "One reliable source of truth your team can trust",
     ],
     result:
-      "Your tools work as one. Information moves on its own, double handling disappears, and everyone sees the same up-to-date picture.",
+      "Your tools work as one. Information moves on its own, you can reduce double handling and everyone sees the same current picture.",
   },
 ];
 
@@ -170,7 +162,7 @@ export const PROBLEMS: ProblemCard[] = [
   {
     icon: "clock",
     title: "Manual Processes",
-    description: "Time-consuming tasks eating into productivity.",
+    description: "Routine tasks eating into productivity.",
   },
   {
     icon: "funnel",
@@ -180,7 +172,7 @@ export const PROBLEMS: ProblemCard[] = [
   {
     icon: "eye-off",
     title: "Poor Visibility",
-    description: "No real-time insight across jobs and teams.",
+    description: "No live insight across jobs and teams.",
   },
   {
     icon: "scale",
@@ -190,7 +182,7 @@ export const PROBLEMS: ProblemCard[] = [
   {
     icon: "cash",
     title: "Cash Flow Delays",
-    description: "Slow invoicing and payment follow-ups.",
+    description: "Slow invoicing and payment reminders.",
   },
 ];
 
@@ -211,13 +203,53 @@ export interface Industry {
 }
 export const INDUSTRIES: Industry[] = [
   {
+    slug: "manufacturing",
+    name: "Manufacturing",
+    icon: "system",
+    hasPage: true,
+    headline: "Plan production around stock, people and quality checks.",
+    intro:
+      "Connect incoming orders to workshop capacity and see which batches are ready for dispatch or waiting on inspection.",
+    pains: [
+      "Two orders competing for the last sheet of material",
+      "Rework appearing as new production in weekly reports",
+      "No record of who released a batch",
+      "Delivery dates promised before machine time is booked",
+    ],
+    solutions: [
+      {
+        title: "Reserve stock against orders",
+        description:
+          "Compare material on hand with existing reservations before committing a start date. Flag any shortfall for purchasing.",
+      },
+      {
+        title: "Schedule each work centre",
+        description:
+          "Show cutting, assembly and inspection separately. Assign an operator and record actual start and finish times.",
+      },
+      {
+        title: "Hold failed batches",
+        description:
+          "Record the defect, affected quantity and person responsible for the next check. Release accepted units separately where practical.",
+      },
+      {
+        title: "Report on delays",
+        description:
+          "Separate waiting time from processing time and compare rework by product line before changing shift patterns.",
+      },
+    ],
+    caseAngle:
+      "If three units in a batch of twenty fail inspection, dispatch can see seventeen available. The supervisor can book a repair slot for the remaining three and check whether the customer accepts a split delivery.",
+  },
+  {
     slug: "glass-manufacturers",
     name: "Glass Manufacturing",
     icon: "glass",
     hasPage: true,
-    headline: "Systems built for glass manufacturers who can't afford a remake.",
+    headline:
+      "Systems built for glass manufacturers who can't afford a remake.",
     intro:
-      "Glass is unforgiving — one wrong measurement or missed update and a panel becomes a costly remake. We build systems that keep every order accurate and every customer informed, from quote to delivery.",
+      "Glass is unforgiving. One wrong measurement or missed update and a panel becomes a costly remake. We build systems that keep every order accurate and every customer informed, from quote to delivery.",
     pains: [
       "Tracking jobs across dozens of panels and orders on whiteboards and spreadsheets",
       "Quote errors that quietly eat your margin",
@@ -233,7 +265,7 @@ export const INDUSTRIES: Industry[] = [
       {
         title: "Quoting that protects your margin",
         description:
-          "Consistent, fast quotes built on your real costs — fewer errors and no more guesswork.",
+          "Consistent, fast quotes built on your real costs mean fewer errors and no more guesswork.",
       },
       {
         title: "Breakage and remake visibility",
@@ -247,7 +279,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     caseAngle:
-      "For a glass manufacturer, that usually means automating job tracking, customer updates and payment reminders — so there's less admin and money comes in sooner.",
+      "For a glass manufacturer, that usually means automating job tracking, customer updates and payment reminders so there's less admin and money comes in sooner.",
   },
   {
     slug: "cabinet-makers",
@@ -256,7 +288,7 @@ export const INDUSTRIES: Industry[] = [
     hasPage: true,
     headline: "Run every cabinet job from one clear, calm system.",
     intro:
-      "Custom cabinetry lives or dies on detail. We build systems that keep every job, material order and install on track — so you can take on more work without the chaos.",
+      "Custom cabinetry lives or dies on detail. We build systems that keep every job, material order and install on track so you can take on more work without the chaos.",
     pains: [
       "Job details scattered across emails, texts and the workshop whiteboard",
       "Material orders and lead times that slip and stall installs",
@@ -270,7 +302,7 @@ export const INDUSTRIES: Industry[] = [
           "Drawings, measurements, materials and dates in one place your whole team can see.",
       },
       {
-        title: "Material and lead-time tracking",
+        title: "Material and lead time tracking",
         description:
           "Know what's ordered, what's arrived and what's holding up an install before it becomes a problem.",
       },
@@ -286,7 +318,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     caseAngle:
-      "For a cabinet maker, that often means replacing whiteboards and spreadsheets with one shared job system — so there's less admin and installs run smoother.",
+      "For a cabinet maker, that often means replacing whiteboards and spreadsheets with one shared job system so there's less admin and installs run smoother.",
   },
   {
     slug: "construction",
@@ -295,7 +327,7 @@ export const INDUSTRIES: Industry[] = [
     hasPage: true,
     headline: "Keep every project, crew and cost under control.",
     intro:
-      "Construction runs on coordination. We build systems that connect the office, the site and your subbies — so jobs stay on schedule and on budget.",
+      "Construction runs on coordination. We build systems that connect the office, the site and your subbies so jobs stay on schedule and on budget.",
     pains: [
       "Site updates trapped in phone calls and group chats",
       "Variations and costs that aren't captured until it's too late",
@@ -304,9 +336,9 @@ export const INDUSTRIES: Industry[] = [
     ],
     solutions: [
       {
-        title: "Office-to-site visibility",
+        title: "Shared project visibility",
         description:
-          "A live view of every project's progress, costs and deadlines — no chasing required.",
+          "A live view of every project's progress, costs and deadlines without chasing updates required.",
       },
       {
         title: "Variation and cost capture",
@@ -325,7 +357,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     caseAngle:
-      "For a construction firm, that usually means a real-time view of every project, so variations get captured before they eat into margins.",
+      "For a construction firm, that usually means a live view of every project, so variations get captured before they eat into margins.",
   },
   {
     slug: "trades",
@@ -334,10 +366,10 @@ export const INDUSTRIES: Industry[] = [
     hasPage: true,
     headline: "Less time on admin. More time on the tools.",
     intro:
-      "When you're on the tools all day, admin happens at night. We build systems that handle scheduling, quoting and invoicing for you — so you get paid faster and your evenings back.",
+      "When you're on the tools all day, admin happens at night. We build systems that handle scheduling, quoting and invoicing for you so you get paid faster and your evenings back.",
     pains: [
       "Quotes and invoices done after hours instead of on the job",
-      "Missed follow-ups that cost you work",
+      "Missed reminders that cost you work",
       "Double bookings and forgotten jobs",
       "Slow payments and awkward chasing",
     ],
@@ -350,10 +382,10 @@ export const INDUSTRIES: Industry[] = [
       {
         title: "Scheduling that keeps you booked",
         description:
-          "A clear calendar with reminders so no job — or customer — slips through the cracks.",
+          "A clear calendar with reminders so no job or customer slips through the cracks.",
       },
       {
-        title: "Automatic follow-ups",
+        title: "Automatic reminders",
         description:
           "Quotes and leads followed up for you, turning more enquiries into booked work.",
       },
@@ -364,7 +396,124 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     caseAngle:
-      "For a trades business, that means scheduling, quoting and invoicing can happen automatically — so admin stops eating into your evenings and payments come in faster.",
+      "For a trades business, that means scheduling, quoting and invoicing can happen automatically so admin stops eating into your evenings and payments come in faster.",
+  },
+  {
+    slug: "professional-services",
+    name: "Professional services",
+    icon: "briefcase",
+    hasPage: true,
+    headline: "Keep appointments and client documents together.",
+    intro:
+      "Give each engagement a clear next step from the first website enquiry to the final invoice.",
+    pains: [
+      "Appointment changes buried in email",
+      "Staff requesting documents already supplied",
+      "Drafts shared before review",
+      "Finished work waiting for billing",
+    ],
+    solutions: [
+      {
+        title: "Appointment requests",
+        description:
+          "Route new enquiries by service and confirm availability with the responsible consultant.",
+      },
+      {
+        title: "Document checklists",
+        description:
+          "Track receipt and review separately. Limit file access to the people handling the engagement.",
+      },
+      {
+        title: "Targeted reminders",
+        description:
+          "Request only outstanding items and pause messages when the client asks for more time.",
+      },
+      {
+        title: "Billing milestones",
+        description:
+          "When a reviewer approves a deliverable, prepare the agreed fee and reference for accounts.",
+      },
+    ],
+    caseAngle:
+      "A consultant preparing a site report can see that plans arrived yesterday but photos are outstanding. The next reminder asks only for photos and the appointment stays provisional until the consultant checks them.",
+  },
+  {
+    slug: "retail",
+    name: "Retail",
+    icon: "cash",
+    hasPage: true,
+    headline: "Keep online orders and shop stock in step.",
+    intro:
+      "Coordinate customer orders, stock reservations and collection messages across your website and sales counter.",
+    pains: [
+      "A display item counted as available stock",
+      "Online orders competing with counter sales",
+      "Returns added to stock before inspection",
+      "Daily sales totals that leave out refunds",
+    ],
+    solutions: [
+      {
+        title: "Reserve by location",
+        description:
+          "Separate sellable units from display stock, damaged returns and orders waiting for collection.",
+      },
+      {
+        title: "Connect sales channels",
+        description:
+          "Check the sales system before accepting an online order and flag delayed updates.",
+      },
+      {
+        title: "Manage collection",
+        description:
+          "Attach customer preferences to an order and send a collection notice after staff confirm the pick.",
+      },
+      {
+        title: "Reconcile each day",
+        description:
+          "Match order references with sales and refunds. Give staff a short list of exceptions to review.",
+      },
+    ],
+    caseAngle:
+      "A customer orders the last boxed tap online while a showroom visitor considers the display model. Staff can check which unit is reserved before arranging either collection.",
+  },
+  {
+    slug: "hospitality-and-tourism",
+    name: "Hospitality and tourism",
+    icon: "calendar",
+    hasPage: true,
+    headline: "Match booking requests to staff and capacity.",
+    intro:
+      "Bring website enquiries, group bookings, deposit checks and shift planning into one view for your venue or tour team.",
+    pains: [
+      "Group sizes changing after a deposit",
+      "Bookings taken before a guide is available",
+      "Staff working from yesterday’s guest list",
+      "Refunds missing from the balance due",
+    ],
+    solutions: [
+      {
+        title: "Collect booking details",
+        description:
+          "Ask for date, group size and contact preference. Distinguish a request from a confirmed reservation.",
+      },
+      {
+        title: "Check capacity",
+        description:
+          "Compare places available with staff rosters and equipment before confirming a group.",
+      },
+      {
+        title: "Update the team",
+        description:
+          "Provide a current attendance list and flag changes made after the shift briefing.",
+      },
+      {
+        title: "Match deposits",
+        description:
+          "Connect a booking reference to the invoice and show adjustments for cancellations or changes.",
+      },
+    ],
+    caseAngle:
+      "A group requests four extra places on a walking tour. The organiser can check guide availability, revise the balance and send the new meeting details once the change is confirmed.",
   },
   {
     slug: "shopfitting",
@@ -398,11 +547,12 @@ export const PROCESS = [
   {
     step: "03",
     title: "Build",
-    description: "We build, connect, and automate your systems so everything works together.",
+    description:
+      "We build, connect and automate your systems so everything works together.",
   },
   {
     step: "04",
-    title: "Optimize",
+    title: "Optimise",
     description: "We monitor performance and continuously improve results.",
   },
 ] as const;
@@ -426,7 +576,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     problem: [
       "Manual job tracking",
       "Customer update issues",
-      "Payment follow-up delays",
+      "Payment reminder delays",
     ],
     solution: [
       "Automated workflow",
@@ -449,7 +599,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     solution: [
       "One shared job system",
-      "Material and lead-time tracking",
+      "Material and lead time tracking",
       "Estimated vs actual cost reporting",
     ],
     result: [
@@ -467,8 +617,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       "No live view of project costs",
     ],
     solution: [
-      "Office-to-site project dashboard",
-      "Real-time variation and cost capture",
+      "Shared project dashboard",
+      "Live variation and cost capture",
       "Automated milestone updates",
     ],
     result: [
@@ -479,7 +629,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
 ];
 
-/* --- Why SystemAura (homepage: three points) --- */
+/* --- Why Systemaura (homepage: three points) --- */
 export const WHY_POINTS = [
   {
     title: "Business First Approach",
@@ -534,6 +684,10 @@ export const TESTIMONIALS: Testimonial[] = [
 
 /* --- Industry options for the contact form dropdown --- */
 export const INDUSTRY_OPTIONS = [
+  "Manufacturing",
+  "Professional services",
+  "Hospitality and tourism",
+  "Retail",
   "Glass Manufacturing",
   "Cabinet Making",
   "Construction",

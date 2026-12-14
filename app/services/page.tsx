@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+import { Directory } from "@/components/GuidePage";
+import { Schema, seo } from "@/lib/seo";
+
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/ui/Section";
 import { CtaSection } from "@/components/sections/CtaSection";
@@ -9,15 +11,16 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SERVICES } from "@/lib/content";
 import { cn } from "@/lib/cn";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Custom systems, automations, web applications and websites — each built to save your business time, cut down manual work and help you make more money.",
-};
-
+const info = [
+  "/services",
+  "Software development services in Melbourne",
+  "Explore custom systems, web applications, business automation and integrations for teams in Melbourne and across Victoria.",
+] as const;
+export const metadata = seo(...info);
 export default function ServicesPage() {
   return (
     <>
+      <Schema path={info[0]} title={info[1]} description={info[2]} />
       <PageHero
         eyebrow="Our Services"
         title={
@@ -26,7 +29,7 @@ export default function ServicesPage() {
             <span className="text-electric">heavy lifting</span>
           </>
         }
-        intro="The ways we help operations-heavy businesses run smoother, look sharper and grow faster. Every one of them is built around how your business actually works."
+        intro="The ways we help busy businesses run smoother, look sharper and grow faster. Every one of them is built around how your business actually works."
       />
 
       <Section tone="ink" containerClassName="flex flex-col gap-20 sm:gap-28">
@@ -48,7 +51,7 @@ export default function ServicesPage() {
                     {service.problem}
                   </p>
                   <div className="mt-6 rounded-xl border border-electric/25 bg-electric/[0.06] p-5">
-                    <p className="text-sm font-semibold text-electric">
+                    <p className="text-sm font-semibold text-electric-soft">
                       The outcome
                     </p>
                     <p className="mt-1.5 text-sm leading-relaxed text-paper/90">
@@ -83,6 +86,7 @@ export default function ServicesPage() {
         })}
       </Section>
 
+      <Directory group="services" />
       <CtaSection
         heading="Not sure which system you need?"
         sub="That's exactly what the free Operational Audit is for. We'll look at how you work and recommend the highest-impact place to start."

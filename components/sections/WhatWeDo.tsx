@@ -41,7 +41,7 @@ export function WhatWeDo() {
         </Reveal>
 
         {/* Demo jobs table */}
-        <Reveal delay={90}>
+        <Reveal className="min-w-0" delay={90}>
           <JobsTableDemo />
         </Reveal>
       </div>

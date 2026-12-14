@@ -32,7 +32,7 @@ export function Hero() {
             className="animate-rise mt-6 max-w-lg text-lg leading-relaxed text-slate"
             style={{ animationDelay: "140ms" }}
           >
-            We build custom systems and automations that replace manual work,
+            We build custom software and automation in Melbourne to reduce manual work,
             save time and help your business make more money.
           </p>
 
