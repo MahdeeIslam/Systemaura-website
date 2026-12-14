@@ -4,9 +4,13 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-import {menus} from "@/lib/navigation";
+import { menus } from "@/lib/navigation";
 import "./commercial.css";
-const brand = Montserrat({subsets:["latin"], display:"swap",variable:"--brand-font"});
+const brand = Montserrat({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--brand-font",
+});
 import { live, origin } from "@/lib/seo";
 import { Metrics } from "@/components/Metrics";
 export const metadata: Metadata = {
@@ -36,7 +40,7 @@ export default function RootLayout({
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
-        <Header menus={menus}/>
+        <Header menus={menus} />
         <main id="main">{children}</main>
         <Footer />
         {live && <Metrics />}

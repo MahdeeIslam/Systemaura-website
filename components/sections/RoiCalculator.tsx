@@ -169,7 +169,12 @@ export function RoiCalculator() {
               Only part of this time may be recoverable.
             </p>
             <div className="mt-auto pt-8">
-              <Button href="/contact" size="lg" withArrow className="w-full sm:w-auto text-center">
+              <Button
+                href="/contact"
+                size="lg"
+                withArrow
+                className="w-full sm:w-auto text-center"
+              >
                 Find out what you could automate
               </Button>
             </div>
@@ -178,8 +183,9 @@ export function RoiCalculator() {
       </div>
 
       <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-slate">
-        An estimate based on {WEEKS_PER_YEAR} working weeks a year. It is a starting
-        point, not a quote. Use your own rates to compare different tasks.
+        An estimate based on {WEEKS_PER_YEAR} working weeks a year. It is a
+        starting point, not a quote. Use your own rates to compare different
+        tasks.
       </p>
     </Section>
   );

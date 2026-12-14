@@ -1,4 +1,4 @@
-import {menus} from "@/lib/navigation";
+import { menus } from "@/lib/navigation";
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { Icon } from "@/components/ui/Icon";
@@ -14,7 +14,8 @@ export function Footer() {
         <div className="col-span-2 lg:col-span-1">
           <Logo idSuffix="footer" markSize={40} tone="dark" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
-            Custom software, websites and business automation for teams in Melbourne and across Australia.
+            Custom software, websites and business automation for teams in
+            Melbourne and across Australia.
           </p>
         </div>
 
@@ -42,8 +43,16 @@ export function Footer() {
           </ul>
         </nav>
 
-<div>{menus.slice(0,2).map(m=><nav className="footnav" key={m.href} aria-label={m.label}>{groupLinks(m)}</nav>)}</div>
-<nav className="footnav" aria-label="Industries">{groupLinks(menus[2])}</nav>
+        <div>
+          {menus.slice(0, 2).map((m) => (
+            <nav className="footnav" key={m.href} aria-label={m.label}>
+              {groupLinks(m)}
+            </nav>
+          ))}
+        </div>
+        <nav className="footnav" aria-label="Industries">
+          {groupLinks(menus[2])}
+        </nav>
         <div className="col-span-2 min-w-0 break-words lg:col-span-1">
           <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
             Get in touch
@@ -88,6 +97,15 @@ export function Footer() {
   );
 }
 
-function groupLinks(m:typeof menus[number]){
-return <><h2>{m.label}</h2>{m.links.map(l=><Link key={l.href} prefetch={false} href={l.href}>{l.label}</Link>)}</>
+function groupLinks(m: (typeof menus)[number]) {
+  return (
+    <>
+      <h2>{m.label}</h2>
+      {m.links.map((l) => (
+        <Link key={l.href} prefetch={false} href={l.href}>
+          {l.label}
+        </Link>
+      ))}
+    </>
+  );
 }

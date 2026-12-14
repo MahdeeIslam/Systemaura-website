@@ -15,7 +15,8 @@ export function StickyCta() {
     const onScroll = () => {
       const y = window.scrollY;
       const form = document.getElementById("audit");
-      const nearBottom = (form && form.getBoundingClientRect().top < window.innerHeight) ||
+      const nearBottom =
+        (form && form.getBoundingClientRect().top < window.innerHeight) ||
         y + window.innerHeight > document.body.scrollHeight - 240;
       setShow(y > 600 && !nearBottom);
     };

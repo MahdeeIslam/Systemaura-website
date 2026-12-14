@@ -19,8 +19,7 @@ const base =
   "group/btn inline-flex items-center justify-center gap-2 rounded-full font-semibold leading-none tracking-tight transition-all duration-150 ease-out active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-blue-strong text-white hover:bg-navy",
+  primary: "bg-blue-strong text-white hover:bg-navy",
   secondary:
     "border border-copper/60 bg-surface text-navy hover:-translate-y-0.5 hover:border-copper-light hover:bg-copper/[0.06] active:translate-y-0",
   ghost: "text-slate hover:text-blue",

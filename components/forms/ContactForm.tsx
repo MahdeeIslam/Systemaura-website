@@ -141,9 +141,8 @@ export function ContactForm() {
           request.
         </h3>
         <p className="mt-3 max-w-md text-slate-soft">
-          We&rsquo;ll be in touch to arrange your free
-          Operational Audit at a time that suits you. No pressure, no
-          obligation.
+          We&rsquo;ll be in touch to arrange your free Operational Audit at a
+          time that suits you. No pressure, no obligation.
         </p>
         <button
           type="button"
@@ -252,7 +251,9 @@ export function ContactForm() {
           withArrow={status !== "submitting"}
           disabled={status === "submitting"}
         >
-          {status === "submitting" ? "Sending…" : "Request my free operational audit"}
+          {status === "submitting"
+            ? "Sending…"
+            : "Request my free operational audit"}
         </Button>
         <p className="text-xs text-slate-soft">
           Web3Forms sends your details to our team so we can reply.{" "}
