@@ -33,8 +33,8 @@ export default function AboutPage() {
             system makes sense, we agree on a small part of the job to test
             first.
           </p>
-          <Link href="/case-studies" className="read">
-            See examples from three trades →
+          <Link href="/#how-it-works" className="read">
+            See the five steps we follow →
           </Link>
         </div>
       </section>
