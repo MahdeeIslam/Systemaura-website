@@ -21,7 +21,7 @@ const STEPS: { icon: IconName; title: string; description: string }[] = [
   {
     icon: "automation",
     title: "We Automate It",
-    description: "We remove the busy work and set up automations.",
+    description: "An accepted quote can create a job automatically.",
   },
   {
     icon: "integration",
@@ -36,10 +36,10 @@ const STEPS: { icon: IconName; title: string; description: string }[] = [
 ];
 
 const RESULTS = [
-  "Save hours of admin every week",
+  "Spend less time retyping details",
   "Fewer mistakes and less stress",
   "Better customer experience",
-  "Get paid faster",
+  "Send invoices sooner",
   "More time to focus on growth",
 ];
 

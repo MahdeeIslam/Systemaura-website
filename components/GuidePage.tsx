@@ -7,6 +7,17 @@ import { CtaSection } from "./sections/CtaSection";
 import { guides, hubs, pathFor, type Group } from "@/lib/guides";
 import { INDUSTRY_PAGES, COMPANY } from "@/lib/content";
 import { seo, Schema } from "@/lib/seo";
+function ArticleDate({ date }: { date: string }) {
+  return (
+    <time className="whitespace-nowrap" dateTime={date}>
+      {new Date(date).toLocaleDateString("en-AU", {
+        dateStyle: "long",
+        timeZone: "UTC",
+      })}
+    </time>
+  );
+}
+
 export function Directory({ group }: { group: Group }) {
   return (
     <Section tone="soft">
@@ -42,7 +53,7 @@ export function Hub({ group }: { group: Group }) {
       <Schema path={"/" + group} title={title} description={description} />
       <PageHero
         title={title}
-        eyebrow="Systemaura Solutions"
+        eyebrow={group === "resources" ? "Practical guides" : "Business workflows"}
         intro={description}
       />
       <Directory group={group} />
@@ -95,11 +106,11 @@ export function routes(group: Group) {
                 {article && (
                   <p className="text-sm text-slate">
                     By {article.author || COMPANY.name} · Published{" "}
-                    <time>{article.published}</time>
+                    <ArticleDate date={article.published} />
                     {updated && (
                       <>
                         {" "}
-                        · Updated <time>{updated}</time>
+                        · Updated <ArticleDate date={updated} />
                       </>
                     )}
                   </p>
@@ -126,10 +137,7 @@ export function routes(group: Group) {
                       What happens in the free audit?
                     </h2>
                     <p className="mt-3 text-lg leading-8 text-slate">
-                      Talk us through a recent example without sharing customer
-                      details. We’ll map who does each step, check what your
-                      current tools support and identify a change you could
-                      trial. You can then decide whether to scope a build.
+                      {g.auditPrompt}
                     </p>
                   </section>
                 )}
@@ -172,7 +180,11 @@ export function routes(group: Group) {
                 ? "Which step takes up most of your week?"
                 : "Talk through your workflow"
             }
-            sub="Book a free operational audit with our Melbourne team. Bring one example of a task that keeps slowing you down."
+            sub={
+              article
+                ? g.auditPrompt
+                : "Request a free operational audit with our Melbourne team. Please leave customer details out of your enquiry."
+            }
           />
         </>
       );

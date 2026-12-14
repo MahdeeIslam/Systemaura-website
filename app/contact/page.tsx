@@ -8,7 +8,7 @@ import { COMPANY } from "@/lib/content";
 
 const EXPECT = [
   "A relaxed conversation about how your business runs day to day",
-  "We pinpoint your biggest time and money leaks",
+  "We identify where staff repeat work or wait for information",
   "You walk away with practical, tailored recommendations",
   "No pressure, no obligation and absolutely no jargon",
 ];
@@ -31,7 +31,7 @@ export default function ContactPage() {
             <span className="text-electric">losing time and money</span>
           </>
         }
-        intro="Tell us a little about your business and we'll be in touch within one business day to book your free Operational Audit."
+        intro="Tell us a little about your business and we'll be in touch to arrange your free Operational Audit."
       />
 
       <Section tone="ink">

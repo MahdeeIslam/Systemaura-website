@@ -59,6 +59,7 @@ export function Header() {
             return (
               <Link
                 key={item.href}
+                prefetch={false}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
@@ -112,6 +113,7 @@ export function Header() {
           {NAV.map((item) => (
             <Link
               key={item.href}
+              prefetch={false}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(

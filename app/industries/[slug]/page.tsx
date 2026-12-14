@@ -138,7 +138,7 @@ export default async function IndustryPage({
       </div>
       <CtaSection
         heading={`See what's possible for your ${ind.name.toLowerCase()} business`}
-        sub="Book a free Operational Audit and we'll show you exactly where time and money are leaking and how to fix it."
+        sub="Book a free operational audit. Tell us about a recent delay and we’ll trace what happened between the people involved."
       />
     </>
   );

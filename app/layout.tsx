@@ -9,7 +9,7 @@ const display = Space_Grotesk({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-space-grotesk",
-  weight: ["500", "600", "700"],
+  weight: "variable",
 });
 
 /* Body face — highly readable, used for everything else. */

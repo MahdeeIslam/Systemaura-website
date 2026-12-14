@@ -47,14 +47,14 @@ export default function AboutPage() {
     <>
       <Schema path={info[0]} title={info[1]} description={info[2]} />
       <PageHero
-        eyebrow="About Systemaura"
+        eyebrow="About our team"
         title={
           <>
             Most agencies talk about technology.{" "}
             <span className="text-electric">We talk about your business.</span>
           </>
         }
-        intro="We're a Melbourne team that believes busy businesses don't need more buzzwords. They need their day to run smoother."
+        intro="We build software for teams that quote, schedule and deliver work across Melbourne and beyond."
       />
 
       {/* Story */}

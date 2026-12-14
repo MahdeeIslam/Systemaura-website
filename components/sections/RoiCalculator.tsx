@@ -183,7 +183,7 @@ export function RoiCalculator() {
 
       <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-slate">
         An estimate based on {WEEKS_PER_YEAR} working weeks a year. It is a starting
-        point, not a quote. Your free audit pinpoints the real numbers.
+        point, not a quote. Use your own rates to compare different tasks.
       </p>
     </Section>
   );

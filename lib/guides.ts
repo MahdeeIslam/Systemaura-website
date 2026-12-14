@@ -4,6 +4,7 @@ export type Guide = {
   slug: string;
   title: string;
   description: string;
+  auditPrompt: string;
   sections: [string, string][];
   related: string[];
   updated?: string;
@@ -28,6 +29,8 @@ const catalogue: Guide[] = [
   {
     group: "services",
     slug: "business-automation",
+    auditPrompt:
+      "Choose a task someone repeats every morning. We’ll compare the usual steps with the exceptions that need a person to decide.",
     title: "Business automation in Melbourne",
     description:
       "Connect quoting, job updates and payment reminders so your team spends less time copying details and chasing progress.",
@@ -59,6 +62,8 @@ const catalogue: Guide[] = [
   {
     group: "services",
     slug: "custom-software-development",
+    auditPrompt:
+      "Bring a blank order form. We’ll map which details the workshop, office and installers each need to see.",
     title: "Custom software development in Melbourne",
     description:
       "Plan a business application around your orders, production stages and team permissions when standard software misses important steps.",
@@ -90,6 +95,8 @@ const catalogue: Guide[] = [
   {
     group: "services",
     slug: "website-development",
+    auditPrompt:
+      "Show us a typical enquiry with personal details removed. We’ll identify which questions your website could answer before someone calls.",
     title: "Website development in Melbourne",
     description:
       "Give customers a clear way to request a quote or appointment on mobile and route enquiries to the person who can respond.",
@@ -121,6 +128,8 @@ const catalogue: Guide[] = [
   {
     group: "services",
     slug: "software-integration",
+    auditPrompt:
+      "List the two tools you want to connect. We’ll check which records need to move, who owns them and how quickly they need to arrive.",
     title: "Business software integration",
     description:
       "Connect your sales, scheduling and accounts tools with clear rules for record ownership, failed updates and duplicate entries.",
@@ -152,6 +161,8 @@ const catalogue: Guide[] = [
   {
     group: "solutions",
     slug: "crm-and-sales",
+    auditPrompt:
+      "Think of a quote that went unanswered. We’ll trace who owned the next call and where the reminder belonged.",
     title: "Custom CRM and sales tracking",
     description:
       "Track enquiries from the first call to an accepted quote with a shared customer record, a clear owner and a date for the next action.",
@@ -179,6 +190,8 @@ const catalogue: Guide[] = [
   {
     group: "solutions",
     slug: "quoting-and-job-management",
+    auditPrompt:
+      "Choose a recent variation. We’ll follow the agreed price from the site instructions to the invoice.",
     title: "Quoting and job management for trades",
     description:
       "Keep labour, materials, variations and installer schedules connected to the approved quote from site measure to final payment.",
@@ -206,6 +219,8 @@ const catalogue: Guide[] = [
   {
     group: "solutions",
     slug: "invoicing-and-financial-management",
+    auditPrompt:
+      "Bring a blank invoice template. We’ll identify what can be filled from the job record and what needs approval.",
     title: "Invoice automation and payment tracking",
     description:
       "Prepare invoices from approved work and give accounts a clear view of deposits, outstanding balances and disputed items.",
@@ -232,6 +247,8 @@ const catalogue: Guide[] = [
   {
     group: "solutions",
     slug: "business-operations",
+    auditPrompt:
+      "Describe a shift that ran late. We’ll check whether staff availability, equipment or missing stock held up the work.",
     title: "Business operations and team scheduling",
     description:
       "Plan work against available staff, equipment and materials with a shared view of jobs that need attention today.",
@@ -258,9 +275,11 @@ const catalogue: Guide[] = [
   {
     group: "resources",
     slug: "reduce-admin-costs",
+    auditPrompt:
+      "Bring your weekly task totals to a free operational audit. We’ll check how much of that time could be put to another use.",
     title: "How to reduce administration costs in a small business",
     description:
-      "Run a five day time study, separate recoverable time from cash savings and choose one change to test before buying software.",
+      "Track your time over five days, separate recoverable time from cash savings and choose one change to test before buying software.",
     article: { published: "2026-12-14" },
     sections: [
       [
@@ -289,6 +308,8 @@ const catalogue: Guide[] = [
   {
     group: "resources",
     slug: "outgrown-excel",
+    auditPrompt:
+      "Tell us where your spreadsheet handover broke down. We can review a blank example during a free operational audit.",
     title: "Has your business outgrown Excel?",
     description:
       "Use a version check, a handover test and an access review to decide whether to improve your spreadsheet or replace part of it.",
@@ -320,6 +341,8 @@ const catalogue: Guide[] = [
   {
     group: "resources",
     slug: "construction-quoting",
+    auditPrompt:
+      "Discuss a quoting exception with our team in a free operational audit. Leave out customer details and confidential rates.",
     title: "How to automate quoting for a construction business",
     description:
       "Build a repeatable estimate, protect approvals and test variations before connecting quotes to site schedules.",
@@ -351,6 +374,8 @@ const catalogue: Guide[] = [
   {
     group: "resources",
     slug: "connect-business-software",
+    auditPrompt:
+      "Book a free operational audit to map one transfer between your tools and decide what should happen if it fails.",
     title: "How to connect your existing business software",
     description:
       "Map a transfer between two tools, decide when information must arrive and test recovery from duplicate or interrupted updates.",

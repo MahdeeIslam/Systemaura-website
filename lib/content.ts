@@ -86,7 +86,7 @@ export const SERVICES: ServiceDetail[] = [
       "Reporting that tells you what's making and costing you money",
     ],
     result:
-      "Your whole operation runs from one source of truth, with less double handling, fewer mistakes and decisions backed by real numbers.",
+      "Estimators, workshop staff and accounts can check the same job history before making a change.",
   },
   {
     icon: "automation",
@@ -94,7 +94,7 @@ export const SERVICES: ServiceDetail[] = [
     outcome:
       "We automate repetitive tasks and make everyday work run smoother.",
     problem:
-      "Your best people spend hours every week on copying records, chasing updates and retyping the same information. That time is expensive and it's slowing everything down.",
+      "Your best people spend hours every week copying records, chasing updates and retyping the same information. That time is expensive and it's slowing everything down.",
     includes: [
       "Automatic customer updates at each stage of a job",
       "Quotes, invoices and reminders that send themselves",
@@ -102,7 +102,7 @@ export const SERVICES: ServiceDetail[] = [
       "Alerts when something needs attention so nothing slips",
     ],
     result:
-      "You can spend less time on admin, your team focuses on the work that matters and customers feel looked after automatically.",
+      "A coordinator can check outstanding exceptions while customers receive updates as work progresses.",
   },
   {
     icon: "app",
@@ -115,7 +115,7 @@ export const SERVICES: ServiceDetail[] = [
       "A live dashboard of every job, order and deadline",
       "Tools your team can use on the floor, on site or on the road",
       "Live visibility for managers without asking for updates",
-      "Information that's secure, backed up and always up to date",
+      "Access permissions and a backup plan for important records",
     ],
     result:
       "Everyone works from the same live picture, managers get answers at a glance and your business can scale without losing control.",
@@ -133,7 +133,7 @@ export const SERVICES: ServiceDetail[] = [
       "Easy to update as your business changes",
     ],
     result:
-      "A website that works as your best salesperson, bringing in qualified enquiries around the clock and making your business look as good as it is.",
+      "Visitors can see which services cover their needs and request a quote with the details your estimator needs.",
   },
   {
     icon: "integration",
@@ -148,7 +148,7 @@ export const SERVICES: ServiceDetail[] = [
       "One reliable source of truth your team can trust",
     ],
     result:
-      "Your tools work as one. Information moves on its own, you can reduce double handling and everyone sees the same current picture.",
+      "A change in one system can update the matching record in another. Staff can review failed transfers before a customer is affected.",
   },
 ];
 
@@ -249,7 +249,7 @@ export const INDUSTRIES: Industry[] = [
     headline:
       "Systems built for glass manufacturers who can't afford a remake.",
     intro:
-      "Glass is unforgiving. One wrong measurement or missed update and a panel becomes a costly remake. We build systems that keep every order accurate and every customer informed, from quote to delivery.",
+      "Glass is unforgiving. One wrong measurement or missed update and a panel becomes a costly remake. We build systems that track measurements and customer updates, from quote to delivery.",
     pains: [
       "Tracking jobs across dozens of panels and orders on whiteboards and spreadsheets",
       "Quote errors that quietly eat your margin",
@@ -275,11 +275,11 @@ export const INDUSTRIES: Industry[] = [
       {
         title: "Automatic customer updates",
         description:
-          "Customers are notified at each stage automatically, so your phone stops ringing for status checks.",
+          "Customers are notified at each stage automatically, so they can check progress without calling the workshop.",
       },
     ],
     caseAngle:
-      "For a glass manufacturer, that usually means automating job tracking, customer updates and payment reminders so there's less admin and money comes in sooner.",
+      "A panel breaks during loading. The team can link a remake to the original order, check its measurements and send a revised collection date.",
   },
   {
     slug: "cabinet-makers",
@@ -318,7 +318,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     caseAngle:
-      "For a cabinet maker, that often means replacing whiteboards and spreadsheets with one shared job system so there's less admin and installs run smoother.",
+      "A supplier delays a set of hinges. The installer can see which cabinets are affected and confirm whether the remaining rooms are ready.",
   },
   {
     slug: "construction",
@@ -338,7 +338,7 @@ export const INDUSTRIES: Industry[] = [
       {
         title: "Shared project visibility",
         description:
-          "A live view of every project's progress, costs and deadlines without chasing updates required.",
+          "A live view of every project's progress, costs and deadlines without chasing updates.",
       },
       {
         title: "Variation and cost capture",
@@ -357,7 +357,7 @@ export const INDUSTRIES: Industry[] = [
       },
     ],
     caseAngle:
-      "For a construction firm, that usually means a live view of every project, so variations get captured before they eat into margins.",
+      "A builder asks for another doorway after framing. The supervisor records the extra labour and materials so accounts can check the agreed variation before billing.",
   },
   {
     slug: "trades",
@@ -366,7 +366,7 @@ export const INDUSTRIES: Industry[] = [
     hasPage: true,
     headline: "Less time on admin. More time on the tools.",
     intro:
-      "When you're on the tools all day, admin happens at night. We build systems that handle scheduling, quoting and invoicing for you so you get paid faster and your evenings back.",
+      "When you're on the tools all day, admin happens at night. We build systems that handle scheduling, quoting and invoicing for you so you can finish the paperwork while the job is fresh.",
     pains: [
       "Quotes and invoices done after hours instead of on the job",
       "Missed reminders that cost you work",
@@ -392,11 +392,11 @@ export const INDUSTRIES: Industry[] = [
       {
         title: "Faster payments",
         description:
-          "Automated invoices and reminders that get money in the door without the awkward chase.",
+          "Check outstanding balances before scheduling payment reminders.",
       },
     ],
     caseAngle:
-      "For a trades business, that means scheduling, quoting and invoicing can happen automatically so admin stops eating into your evenings and payments come in faster.",
+      "A plumber records parts used at the last call of the day. The office can check the draft invoice against the work order before sending it.",
   },
   {
     slug: "professional-services",
@@ -603,7 +603,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Estimated vs actual cost reporting",
     ],
     result: [
-      "Days of admin saved each month",
+      "Less time spent updating job records",
       "Fewer install delays",
       "More confident quoting",
     ],

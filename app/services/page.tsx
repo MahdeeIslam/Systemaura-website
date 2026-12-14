@@ -29,7 +29,7 @@ export default function ServicesPage() {
             <span className="text-electric">heavy lifting</span>
           </>
         }
-        intro="The ways we help busy businesses run smoother, look sharper and grow faster. Every one of them is built around how your business actually works."
+        intro="From a customer’s first enquiry to the final invoice, see where a website, shared application or automated handover could save your team time."
       />
 
       <Section tone="ink" containerClassName="flex flex-col gap-20 sm:gap-28">
@@ -89,7 +89,7 @@ export default function ServicesPage() {
       <Directory group="services" />
       <CtaSection
         heading="Not sure which system you need?"
-        sub="That's exactly what the free Operational Audit is for. We'll look at how you work and recommend the highest-impact place to start."
+        sub="That's exactly what the free Operational Audit is for. We'll look at how you work and recommend which task to tackle first."
       />
     </>
   );

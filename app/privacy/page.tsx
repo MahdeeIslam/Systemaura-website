@@ -12,7 +12,7 @@ export default function Privacy() {
     <>
       <Schema title={title} description={description} path="/privacy" />
       <PageHero
-        eyebrow="Systemaura Solutions"
+        eyebrow="Website information"
         title={title}
         intro={description}
       />

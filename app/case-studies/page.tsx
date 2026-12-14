@@ -24,7 +24,7 @@ export default function CaseStudiesPage() {
             Problems we solve <span className="text-electric">and how.</span>
           </>
         }
-        intro="Example scenarios showing the kinds of problems we remove and the outcomes we aim for with each example laid out as problem, solution and outcome."
+        intro="These illustrative scenarios show how a glass workshop, a cabinet maker and a builder could manage orders and changes."
       />
 
       <Section tone="ink">

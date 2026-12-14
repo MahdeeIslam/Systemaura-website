@@ -49,6 +49,7 @@ export function StickyCta() {
           </div>
           <div className="flex items-center gap-1.5">
             <Link
+              prefetch={false}
               href="/contact"
               className="group/btn inline-flex items-center gap-2 rounded-xl bg-[#874b18] px-4 py-2.5 text-sm font-semibold text-white transition-all duration-150 ease-out hover:-translate-y-0.5 hover:bg-navy active:scale-[0.98]"
             >

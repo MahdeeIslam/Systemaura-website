@@ -23,7 +23,7 @@ export default function IndustriesPage() {
         title={
           <>
             Built for the businesses that{" "}
-            <span className="text-electric">build, make and fit</span>
+            <span className="text-electric">build, make and serve</span>
           </>
         }
         intro="Explore how we can connect quoting, stock, bookings and customer updates for teams in Melbourne and across Australia. Shopfitters can start with the construction and trades examples."

@@ -141,7 +141,7 @@ export function ContactForm() {
           request.
         </h3>
         <p className="mt-3 max-w-md text-slate-soft">
-          We&rsquo;ll be in touch within one business day to book your free
+          We&rsquo;ll be in touch to arrange your free
           Operational Audit at a time that suits you. No pressure, no
           obligation.
         </p>

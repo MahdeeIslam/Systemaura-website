@@ -1,5 +1,7 @@
 # Systemaura Solutions — Marketing Website
 
+See the [final audit](docs/final-audit.md) and [deployment runbook](docs/predeployment.md) before release.
+
 A production-ready marketing site for **Systemaura Solutions**, a B2B company that
 builds custom systems, automations, web applications and websites for
 operations-heavy businesses (glass manufacturing, cabinet making, construction,
