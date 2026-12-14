@@ -116,12 +116,12 @@ export function RoiCalculator() {
     <Section tone="soft" id="roi-calculator">
       <SectionHeading
         eyebrow="Calculate Your Cost"
-        title="How much are manual processes costing you?"
+        title="How much does manual admin cost?"
       />
 
       <div className="mx-auto mt-14 grid max-w-5xl items-stretch gap-6 lg:grid-cols-2">
         {/* Inputs */}
-        <div className="rounded-2xl border border-hair bg-surface p-6 shadow-soft sm:p-8">
+        <div className="bg-surface p-6 sm:p-8">
           <div className="flex flex-col gap-7">
             <SliderField
               label="Number of staff"
@@ -154,11 +154,7 @@ export function RoiCalculator() {
         </div>
 
         {/* Result */}
-        <div className="relative overflow-hidden rounded-2xl border border-blue/30 bg-gradient-to-br from-blue/[0.05] to-surface p-6 shadow-soft sm:p-8">
-          <div
-            className="glow-blue pointer-events-none absolute -right-10 -top-10 h-64 w-64 opacity-90"
-            aria-hidden="true"
-          />
+        <div className="estimate p-6 sm:p-8">
           <div className="relative flex h-full flex-col">
             <p className="text-sm font-medium text-slate">
               Estimated annual cost of manual work
@@ -173,8 +169,8 @@ export function RoiCalculator() {
               Only part of this time may be recoverable.
             </p>
             <div className="mt-auto pt-8">
-              <Button href="/contact" size="lg" withArrow className="w-full sm:w-auto">
-                Book a Free Operational Audit
+              <Button href="/contact" size="lg" withArrow className="w-full sm:w-auto text-center">
+                Find out what you could automate
               </Button>
             </div>
           </div>

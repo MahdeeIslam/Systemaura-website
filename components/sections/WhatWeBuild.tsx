@@ -1,84 +1,19 @@
 import Link from "next/link";
-import { Section } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Card } from "@/components/ui/Card";
-import { IconBadge } from "@/components/ui/IconBadge";
-import { Icon } from "@/components/ui/Icon";
-import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
-import { SOLUTIONS } from "@/lib/content";
-
-/* Homepage — "What we build": the five things we deliver + an audit prompt. */
-export function WhatWeBuild() {
-  return (
-    <Section tone="canvas">
-      <SectionHeading
-        eyebrow="What We Build"
-        title="Everything your operation needs, built to fit."
-      />
-
-      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {SOLUTIONS.map((s, i) => (
-          <Reveal key={s.title} delay={i * 60}>
-            <Card hover className="group flex h-full flex-col">
-              <IconBadge
-                name={s.icon}
-                tone={i % 2 === 1 ? "copper" : "electric"}
-                size="lg"
-              />
-              <h3 className="mt-4 font-display text-base font-semibold text-navy">
-                {s.title}
-              </h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate">
-                {s.outcome}
-              </p>
-              <Link
-                prefetch={false}
-                href={
-                  [
-                    "/services/custom-software-development",
-                    "/services/business-automation",
-                    "/solutions/business-operations",
-                    "/services/website-development",
-                    "/services/software-integration",
-                  ][i]
-                }
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue transition-colors hover:text-blue-strong"
-              >
-                Explore {s.title}
-                <Icon
-                  name="arrow-right"
-                  size={16}
-                  className="transition-transform duration-200 group-hover:translate-x-1"
-                />
-              </Link>
-            </Card>
-          </Reveal>
-        ))}
-      </div>
-
-      {/* Audit prompt */}
-      <Reveal className="mt-6">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-copper/25 bg-copper/[0.06] p-6 sm:p-8 md:flex-row md:items-center">
-          <div className="flex items-start gap-4">
-            <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface text-copper shadow-soft sm:flex">
-              <Icon name="calendar" size={24} />
-            </span>
-            <div>
-              <h3 className="font-display text-xl font-bold text-navy">
-                Not sure where to start?
-              </h3>
-              <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-slate">
-                Book a free Operational Audit and we&rsquo;ll show you exactly
-                what&rsquo;s slowing your business down and how to fix it.
-              </p>
-            </div>
-          </div>
-          <Button href="/contact" size="lg" withArrow className="shrink-0">
-            Book Free Audit
-          </Button>
-        </div>
-      </Reveal>
-    </Section>
-  );
+import {Choice} from "./Choice";
+import {Icon,type IconName} from "@/components/ui/Icon";
+const options:[string,string,string,string,string[],IconName,string[]][]=[
+["Custom software","One order, several deadlines","A kitchen may be ready for installation while the vanity is waiting on stone. Keep one order and track the rooms separately.","services/custom-software-development",["Attach the current drawings","Reserve materials by room","Check which rooms can ship"],"system",["Order 1047","Kitchen|Ready to install","Vanity|Awaiting stone","Laundry|In production"]],
+["Automation","What happens when a quote is accepted?","Let one approval start the next steps. Your coordinator can check access and materials before offering a date.","services/business-automation",["Create the job once","Assign the coordinator","Prepare a customer update"],"automation",["Approval workflow","09:12|Quote accepted","09:12|Job created","09:13|Review assigned"]],
+["CRM and sales","Know who’s making the next call","Connect a web enquiry with the customer’s phone call. A single history helps the estimator pick up the conversation.","solutions/crm-and-sales",["Match duplicate enquiries","Give each quote an owner","Pause reminders after a reply"],"users",["Sales activity","Enquiry|Shop fitout","Owner|Estimating team","Next action|Call Thursday"]],
+["Quoting and jobs","Keep the approved scope in view","When a customer changes a dimension, record the revision separately so the workshop knows what to build.","solutions/quoting-and-job-management",["Compare quote versions","Schedule the installation","Check approved extras before billing"],"file",["Quote 1048","Base quote|$5,100","Approved change|$360","Revised total|$5,460"]],
+["Invoicing","See what’s ready to bill","Prepare a draft from completed work. Accounts can review deposits, credits and disputed items before sending it.","solutions/invoicing-and-financial-management",["Link invoice lines to the job","Check outstanding balances","Stop reminders during a dispute"],"receipt",["Invoice summary","Approved work|$5,460","Deposit received|$1,000","Balance due|$4,460"]],
+["Websites","Turn a visit into a useful enquiry","Collect the information your team needs to arrange a site measure without a string of follow up calls.","services/website-development",["Explain the areas you cover","Request a preferred time","Route enquiries to the right team"],"website",["Site measure request","Suburb|Oakleigh","Preferred time|Friday morning","Status|Awaiting review"]]
+];
+export function RecordVisual({slug}:{slug:string}){
+const [,title,,, ,icon,record]=options.find(o=>o[3].endsWith('/'+slug))??options[0];
+return <figure className="record" aria-label={"Illustrative example. "+title}><figcaption><Icon name={icon}/>{record[0]}</figcaption>{record.slice(1).map(line=>{const [k,v]=line.split("|");return <div key={line}><span>{k}</span><strong>{v}</strong></div>})}<small>Example data</small></figure>
 }
+export function WhatWeBuild(){return <section className="blockspace pale"><div className="container-x">
+<h2 className="ruled">What would you like to improve?</h2>
+<Choice labels={options.map(o=>o[0])}>{options.map(([label,title,text,path,items])=><div className="pair" key={path}><div className="story"><h3>{title}</h3><p>{text}</p><ul>{items.map(item=><li key={item}>{item}</li>)}</ul><Link prefetch={false} className="read" href={"/"+path}>Explore {label.toLowerCase()} →</Link></div><RecordVisual slug={path.split('/')[1]}/></div>)}</Choice>
+</div></section>}

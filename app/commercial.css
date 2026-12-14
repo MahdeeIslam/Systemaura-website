@@ -129,3 +129,72 @@ button,summary{cursor:pointer}
 .pitch .light{flex:1;text-align:center}
 .pitch .light svg{display:none}
 }
+.blockspace{padding-block:clamp(54px,7vw,102px)}
+.pale{background:var(--pale)}
+.pair,.auditlayout{display:grid;align-items:center;gap:clamp(36px,6vw,100px);grid-template-columns:1fr 1fr}
+.pair>*,.auditlayout>*{min-width:0}
+.story p,.industry p,.faq p,.process li p,.blockspace li{color:#38475d;line-height:1.78}
+.story p{margin-top:18px;max-width:65ch}
+.story ul{list-style:disc;padding-left:20px;margin-top:17px}
+.story li::marker{color:var(--brand)}
+.ruled,.benefit h2{font-size:clamp(28px,2.7vw,39px);font-weight:700;letter-spacing:-.028em;line-height:1.2}
+.ruled:before{content:"";display:block;background:#b87333;width:59px;height:4px;margin-bottom:21px}
+.story h3,.formarea h2{font-weight:700;font-size:clamp(23px,2vw,30px);line-height:1.26}
+.photo{position:relative;aspect-ratio:1.44;overflow:hidden;border-radius:8px}
+.read,.reach{display:inline-flex;align-items:center;font-weight:650;color:var(--brand);margin-top:22px}
+.read:hover,.reach:hover,.footnav a:hover{text-decoration:underline;text-underline-offset:4px}
+.choices:not([hidden]){display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}
+.choices button{border:1px solid #9ab0da;color:#153d90;background:white;font-weight:600;font-size:15px;border-radius:5px;padding:12px 20px}
+.choices button:hover,.choices button[aria-selected=true]{background:var(--brand);color:white;border-color:var(--brand)}
+[role=tabpanel]{padding-top:44px}
+.record{background:white;color:var(--ink);border:1px solid #ced9eb;border-radius:8px;overflow:hidden;width:100%;max-width:560px}
+.record figcaption,.record>div,.record small{display:flex;align-items:center;gap:14px;padding:18px 24px}
+.record figcaption{background:#112d67;color:white;font-weight:600;font-size:18px}
+.record>div{justify-content:space-between;border-bottom:1px solid #dce6f5;font-size:15px}
+.record strong{text-align:right;font-weight:600;color:#1746b5}
+.record small{color:#475569}
+.industry h2{margin-bottom:28px}
+.industry a{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--rule);padding:17px 0;transition:color .16s}
+.industry a:hover{color:var(--brand)}
+.industry strong,.process h3{font-size:19px;font-weight:650}
+.industry a>span{margin-left:auto;color:var(--brand);font-size:21px}
+.industry a .photo{width:96px;flex:none;aspect-ratio:1.2}
+.industry a p{font-size:15px;line-height:1.5;margin-top:6px}
+.estimate{background:#102963;container-type:inline-size}
+.estimate p{color:white}
+.estimate [aria-live]{font-size:clamp(25px,16cqw,64px)}
+.estimate a{background:white;color:#123eaa;line-height:1.4;box-shadow:none}
+#roi-calculator input{accent-color:var(--brand)}
+.process li>div{display:flex;gap:20px;border-top:1px solid var(--rule);padding:20px 0}
+.process li span{color:var(--brand);font-weight:700}
+.process li p{margin-top:6px}
+.benefit{position:relative;background:#0c2053;color:white;isolation:isolate;padding-block:clamp(58px,8vw,130px)}
+.benefit .photo{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;z-index:-1;opacity:.3}
+.benefit h2{color:white;max-width:22ch}
+.benefit p{max-width:53ch;margin:18px 0 25px;font-size:18px}
+.faq,.auditlayout{grid-template-columns:38fr 62fr;align-items:start}
+.faq details{border-top:1px solid #bacbe6}
+.faq summary{font-weight:600;list-style:none;padding:19px 0;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--brand);font-size:22px;line-height:1.2}
+.faq details[open] summary:after{content:"−"}
+.faq p{padding-bottom:20px}
+.reach{display:flex;gap:12px;overflow-wrap:anywhere}
+.reach svg{flex:none;width:20px}
+.formarea{background:var(--pale);padding:clamp(20px,3vw,48px)}
+.formarea h2{margin-bottom:24px}
+.formarea :is(input,textarea,select){border-radius:4px;border-color:#7b8da6;min-width:0}
+.formarea input[aria-invalid=true]{border-color:#b91c1c}
+.formarea button[type=submit]{line-height:1.4;box-shadow:none}
+.formarea form>div:has(button[type=submit]){flex-direction:column;align-items:flex-start}
+.footnav{margin-bottom:24px}
+.footnav h2{color:white;font-weight:600;margin-bottom:10px}
+.footnav a{display:block;font-size:14px;color:#d8e4fa;padding:5px 0}
+@media(max-width:850px){
+.pair,.auditlayout{grid-template-columns:minmax(0,1fr)}
+.choices button{padding:10px 12px;font-size:14px}
+.record>div,.record figcaption{padding:15px}
+.industry a .photo{width:64px;aspect-ratio:1}
+.reach{font-size:14px}
+.formarea{margin-inline:-10px}
+}

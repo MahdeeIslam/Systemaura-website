@@ -252,7 +252,7 @@ export function ContactForm() {
           withArrow={status !== "submitting"}
           disabled={status === "submitting"}
         >
-          {status === "submitting" ? "Sending…" : "Book My Free Audit"}
+          {status === "submitting" ? "Sending…" : "Request my free operational audit"}
         </Button>
         <p className="text-xs text-slate-soft">
           Web3Forms sends your details to our team so we can reply.{" "}

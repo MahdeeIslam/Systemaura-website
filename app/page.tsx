@@ -1,7 +1,9 @@
 import { Schema, seo } from "@/lib/seo";
 import { Hero } from "@/components/sections/Hero";
-import { Workflow } from "@/components/sections/Workflow";
-import { WhatWeDo } from "@/components/sections/WhatWeDo";
+import {Introduction,Process,Benefits} from "@/components/sections/Commercial";
+import {Questions} from "@/components/sections/Questions";
+import {Audit} from "@/components/sections/Audit";
+import {IndustryList} from "@/components/sections/IndustryList";
 import { RoiCalculator } from "@/components/sections/RoiCalculator";
 import { WhatWeBuild } from "@/components/sections/WhatWeBuild";
 import { StickyCta } from "@/components/sections/StickyCta";
@@ -17,11 +19,15 @@ export default function HomePage() {
     <>
       <Schema path={info[0]} title={info[1]} description={info[2]} />
       <Hero />
-      <Workflow />
-      <WhatWeDo />
-      <RoiCalculator />
-      <WhatWeBuild />
-      <StickyCta />
+      <Introduction/>
+      <WhatWeBuild/>
+      <IndustryList/>
+      <RoiCalculator/>
+      <Process/>
+      <Benefits/>
+      <Questions/>
+      <Audit/>
+      <StickyCta/>
     </>
   );
 }
