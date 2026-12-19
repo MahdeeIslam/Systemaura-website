@@ -26,21 +26,36 @@ export function Hero() {
           <div className="pitch">
             <h1>Custom software built around your business.</h1>
             <p>
-              We build software, websites and automations for businesses in
-              Melbourne and across Australia. Manage quotes, track jobs and cut
-              down on admin.
+              We build personalised software, websites and automation solutions
+              that reduce manual work, save time and lower business costs. Based
+              in Melbourne and serving businesses across Australia, we tailor
+              every solution to your business needs.
             </p>
             <div className="actions">
-              <Link className="action light" prefetch={false} href="/contact">
-                <span>
-                  Book a free{" "}
-                  <span className="hidden sm:inline">operational </span>audit
-                </span>{" "}
-                <Icon name="arrow-right" size={18} />
-              </Link>
-              <a className="action outline" href={COMPANY.phoneHref}>
+              <div className="audit-action-group">
+                <Link className="action light" prefetch={false} href="/contact">
+                  Book a free operational audit
+                  <Icon name="arrow-right" size={18} />
+                </Link>
+              </div>
+              <div className="demo-action-group">
+                <Link
+                  className="action light demo-action"
+                  prefetch={false}
+                  href="/live-demos"
+                  data-demo-entry
+                  aria-describedby="demo-action-note"
+                >
+                  Explore our live demo systems
+                  <Icon name="arrow-right" size={18} />
+                </Link>
+                <small id="demo-action-note">
+                  Discover what could work for your business.
+                </small>
+              </div>
+              <a className="action light call-action" href={COMPANY.phoneHref}>
                 <Icon name="phone" size={18} />
-                Call us
+                Call Us
               </a>
             </div>
           </div>

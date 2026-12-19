@@ -25,6 +25,7 @@ export function Footer() {
           <ul className="mt-4 space-y-3">
             {[
               ...NAV,
+              { href: "/live-demos", label: "Live Demos" },
               { href: "/solutions", label: "Business solutions" },
               { href: "/resources", label: "Resources" },
               { href: "/privacy", label: "Privacy and terms" },

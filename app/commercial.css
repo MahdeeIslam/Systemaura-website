@@ -173,7 +173,7 @@ footer :focus-visible {
 .smallnav {
   display: none;
 }
-@media (max-width: 1099px) {
+@media (width < 1150px) {
   .mast .container-x {
     height: 70px;
   }
@@ -984,5 +984,103 @@ footer :focus-visible {
 @media (scripting: enabled) {
   [role="tabpanel"][data-inactive] {
     display: none;
+  }
+}
+
+.mast nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 6px;
+}
+
+.mast nav > a[href="/live-demos"] {
+  white-space: nowrap;
+}
+
+@media (min-width: 1150px) {
+  .mast nav {
+    gap: clamp(12px, 1.35vw, 22px);
+  }
+}
+
+.workspace :is(.workhead, .charts, .recent) b {
+  color: #17284a;
+  font-weight: 700;
+}
+
+.pitch .audit-action-group {
+  width: 100%;
+}
+
+.pitch .actions {
+  align-items: flex-start;
+}
+
+.pitch .demo-action-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.demo-action-group small {
+  color: white;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pitch .demo-action {
+  border: 1px solid var(--accent);
+  box-shadow: 0 4px 12px #08205055;
+  transition:
+    background 180ms ease,
+    box-shadow 180ms ease,
+    translate 180ms ease,
+    scale 180ms ease;
+  text-align: left;
+}
+
+.pitch :is(.demo-action, .call-action) svg {
+  display: block;
+  flex: none;
+}
+
+.pitch :is(.demo-action, .call-action):hover {
+  background: #eff5ff;
+}
+
+.pitch .demo-action:hover {
+  box-shadow: 0 6px 16px #08205077;
+  translate: 0 -2px;
+}
+
+.pitch .demo-action:active {
+  translate: 0 1px;
+  scale: 0.98;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pitch .demo-action {
+    animation: demo-breathe 2.3s ease-in-out 2;
+  }
+}
+
+@keyframes demo-breathe {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  50% {
+    transform: translateY(-3px) scale(1.045);
+    box-shadow:
+      0 9px 20px #08205066,
+      0 0 0 2px #f4ae6877;
+  }
+}
+
+@media (max-width: 510px) {
+  .pitch .actions > .action {
+    flex: 0 1 auto;
   }
 }

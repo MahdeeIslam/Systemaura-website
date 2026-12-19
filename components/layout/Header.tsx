@@ -26,7 +26,7 @@ export function Header({ menus }: { menus: Menu[] }) {
       if (!head.current?.contains(e.target as Node)) close();
     };
     const resize = () => {
-      if (innerWidth >= 1100) close();
+      if (matchMedia("(min-width: 1150px)").matches) close();
     };
     document.addEventListener("pointerdown", away);
     document.addEventListener("focusin", away);
@@ -164,6 +164,13 @@ export function Header({ menus }: { menus: Menu[] }) {
                 </div>
               </div>
             ))}
+            <Link
+              prefetch={false}
+              href="/live-demos"
+              aria-current={path === "/live-demos" ? "page" : undefined}
+            >
+              Live Demos
+            </Link>
             <Link prefetch={false} href="/resources">
               Resources
             </Link>
