@@ -59,7 +59,10 @@ export function Metrics() {
     function click(e: MouseEvent) {
       const a = e.target instanceof Element ? e.target.closest("a") : null;
       if (!a) return;
-      if (a.protocol === "tel:") event("phone_click");
+      if (a.dataset.demoLaunch)
+        event("live_demo_launch", { demo_id: a.dataset.demoLaunch });
+      else if (a.hasAttribute("data-demo-entry")) event("live_demo_cta_click");
+      else if (a.protocol === "tel:") event("phone_click");
       else if (a.protocol === "mailto:") event("email_click");
       else if (a.pathname === "/contact")
         event(

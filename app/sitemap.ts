@@ -14,6 +14,7 @@ export default function sitemap() {
       "/resources",
       "/solutions",
       "/privacy",
+      "/live-demos",
       ...INDUSTRY_PAGES.map((i) => "/industries/" + i.slug),
     ].map((path) => ({ url: origin + path })),
     ...guides.map((g) => ({
