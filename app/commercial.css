@@ -1030,7 +1030,7 @@ footer :focus-visible {
 }
 
 .pitch .demo-action {
-  border: 1px solid var(--accent);
+  border: 1px solid #ffba76;
   box-shadow: 0 4px 12px #08205055;
   transition:
     background 180ms ease,
@@ -1061,7 +1061,7 @@ footer :focus-visible {
 
 @media (prefers-reduced-motion: no-preference) {
   .pitch .demo-action {
-    animation: demo-breathe 2.3s ease-in-out 2;
+    animation: demo-breathe 2.3s ease-in-out infinite;
   }
 }
 
@@ -1075,7 +1075,7 @@ footer :focus-visible {
     transform: translateY(-3px) scale(1.045);
     box-shadow:
       0 9px 20px #08205066,
-      0 0 0 2px #f4ae6877;
+      0 0 0 2px #ffba768f;
   }
 }
 
